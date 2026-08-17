@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The RCW Desk — RTU Research &amp; Creative Works Manual (March 2026)</title>
+<style>
+:root{
+  --ink:#10233F;
+  --ink-soft:#3C4F6A;
+  --ink-faint:#6B7C93;
+  --paper:#EEF1F5;
+  --card:#FFFFFF;
+  --rule:#C8D2DE;
+  --rule-soft:#DDE4EC;
+  --gold:#9A6B12;
+  --gold-soft:#F3E7CC;
+  --teal:#1F6F6B;
+  --teal-soft:#E0EDEC;
+  --amber:#8A5A00;
+  --amber-soft:#FBF0DA;
+  --violet:#8F00FF;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  border-bottom:2px solid var(--ink);
+  background:var(--card);
+}
+.masthead-in{
+  max-width:1180px;margin:0 auto;padding:22px 24px 18px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.brand h1{
+  font-family:var(--serif);
+  font-size:34px;line-height:1.05;margin:0;font-weight:600;letter-spacing:-.01em;
+}
+.brand .kicker{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 6px;font-weight:600;
+}
+.brand .sub{margin:6px 0 0;font-size:13.5px;color:var(--ink-faint);max-width:44ch}
+.docstamp{
+  font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ink-faint);
+  text-align:right;border-left:1px solid var(--rule);padding-left:18px;
+}
+.docstamp b{color:var(--ink);font-weight:600;display:block;font-size:12px}
+
+/* ---------- seal ---------- */
+.seal{
+  width:66px;height:66px;flex:0 0 66px;border-radius:50%;
+  display:block;object-fit:contain;background:#fff;
+}
+.brandrow{display:flex;align-items:center;gap:16px}
+
+/* ---------- developer credit ---------- */
+.credit{
+  display:flex;align-items:center;gap:15px;
+  border-top:1px solid var(--rule);margin-top:4px;padding:18px 0 12px;
+}
+.credit-mark{width:46px;height:46px;flex:0 0 46px;object-fit:contain;display:block}
+.credit-text{font-family:var(--sans);letter-spacing:0}
+.credit-lead{margin:0;font-size:13px;color:var(--ink);line-height:1.45}
+.credit-lead b{font-weight:640}
+.credit-tag{margin:3px 0 0;font-size:13px;font-weight:600;color:var(--violet);font-style:italic}
+
+/* ---------- shell ---------- */
+.shell{max-width:1180px;margin:0 auto;padding:26px 24px 80px;display:grid;grid-template-columns:1fr 268px;gap:34px;align-items:start}
+
+/* ---------- ask box ---------- */
+.askwrap{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--ink);padding:20px 20px 16px;margin-bottom:26px}
+.asklabel{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+.askrow{display:flex;gap:10px}
+#q{
+  flex:1;font-family:var(--sans);font-size:16.5px;color:var(--ink);
+  border:1px solid var(--rule);border-radius:0;padding:12px 14px;background:#FCFDFE;
+}
+#q:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+#ask{
+  font-family:var(--sans);font-size:14.5px;font-weight:600;letter-spacing:.01em;
+  background:var(--ink);color:#fff;border:1px solid var(--ink);padding:12px 22px;cursor:pointer;
+}
+#ask:hover{background:#1B3459}
+#ask:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chips{margin-top:13px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chips .cl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-right:3px}
+.chip{
+  font-family:var(--sans);font-size:12.5px;background:#F4F7FA;border:1px solid var(--rule-soft);
+  color:var(--ink);padding:5px 11px;cursor:pointer;border-radius:0;
+}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+.chip:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+
+/* ---------- answer ---------- */
+.answer{background:var(--card);border:1px solid var(--rule);padding:0 0 6px;margin-bottom:22px}
+.answer.hidden{display:none}
+.a-head{padding:20px 24px 0}
+.a-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.a-tag.miss{color:var(--amber)}
+.a-short{font-family:var(--serif);font-size:23px;line-height:1.34;margin:9px 0 0;font-weight:600}
+.a-why{padding:0 24px;margin:14px 0 4px;font-size:15.3px;color:#22344F}
+.a-why p{margin:0 0 11px}
+.a-why ul{margin:0 0 11px;padding-left:20px}
+.a-why li{margin-bottom:5px}
+.a-why b{font-weight:640}
+
+.divider{display:flex;align-items:center;gap:12px;padding:16px 24px 4px}
+.divider span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap}
+.divider i{flex:1;height:1px;background:var(--rule-soft);display:block}
+
+/* ---------- clause card (signature) ---------- */
+.clause{
+  margin:12px 24px;border:1px solid var(--rule);border-left:3px solid var(--gold);
+  background:#FBFCFD;
+}
+.clause-top{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;
+  padding:9px 14px;border-bottom:1px dashed var(--rule);background:#F5F8FB;
+}
+.cite{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--gold);font-weight:600}
+.clause-title{font-size:12.5px;color:var(--ink-faint);font-style:italic}
+.clause-body{padding:13px 16px 14px;font-family:var(--serif);font-size:15.4px;line-height:1.62;color:#16283F}
+.clause-body p{margin:0 0 9px}
+.clause-body p:last-child{margin-bottom:0}
+.clause-body ul{margin:2px 0 9px;padding-left:20px}
+.clause-body li{margin-bottom:4px}
+.clause-body .lead{font-family:var(--mono);font-size:12px;color:var(--ink-faint);letter-spacing:.02em}
+
+/* tables inside clauses */
+.tbl{width:100%;border-collapse:collapse;margin:4px 0 8px;font-family:var(--sans);font-size:13.2px}
+.tbl caption{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);text-align:left;padding-bottom:6px}
+.tbl th,.tbl td{border:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}
+.tbl th{background:#EDF2F7;font-weight:640;font-size:12.4px}
+.tbl td.num{font-family:var(--mono);white-space:nowrap}
+
+.flag{
+  margin:2px 16px 12px;padding:8px 12px;background:var(--amber-soft);border-left:3px solid var(--amber);
+  font-size:12.8px;color:#4A3200;
+}
+.flag b{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:3px;color:var(--amber)}
+
+/* ---------- related ---------- */
+.related{padding:4px 24px 18px;display:flex;flex-wrap:wrap;gap:8px}
+.rel{
+  font-family:var(--sans);font-size:13px;background:var(--teal-soft);border:1px solid #BFD9D7;
+  color:#12514E;padding:6px 12px;cursor:pointer;text-align:left;
+}
+.rel:hover{background:#D2E6E4;border-color:var(--teal)}
+.rel:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.rel .arw{color:var(--teal);margin-right:6px;font-family:var(--mono)}
+
+/* ---------- no-match ---------- */
+.suggest{margin:12px 24px 18px;border:1px solid var(--rule);background:#FAFBFC}
+.suggest h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin:0;padding:10px 14px 0;font-weight:600}
+.draft{
+  margin:9px 14px 12px;padding:13px 15px;background:#fff;border:1px dashed var(--rule);
+  font-family:var(--serif);font-size:14.6px;line-height:1.6;color:#22344F;white-space:pre-wrap;
+}
+.copy{
+  font-family:var(--sans);font-size:12.5px;background:#fff;border:1px solid var(--rule);
+  color:var(--ink);padding:6px 13px;cursor:pointer;margin:0 14px 13px;
+}
+.copy:hover{border-color:var(--ink)}
+.copy:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+
+/* ---------- sidebar ---------- */
+.side{position:sticky;top:22px}
+.side h3{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-faint);margin:0 0 10px;font-weight:600;
+}
+.toc{background:var(--card);border:1px solid var(--rule);padding:6px 0;margin-bottom:20px}
+.toc-sec{border-bottom:1px solid var(--rule-soft)}
+.toc-sec:last-child{border-bottom:0}
+.toc-sec>button{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:9px 13px;
+  font-family:var(--sans);font-size:13.4px;color:var(--ink);display:flex;gap:9px;align-items:baseline;
+}
+.toc-sec>button:hover{background:#F4F7FA}
+.toc-sec>button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.toc-sec .rn{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:600;min-width:22px}
+.toc-list{display:none;padding:0 0 8px}
+.toc-sec.open .toc-list{display:block}
+.toc-list button{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:5px 13px 5px 44px;font-family:var(--sans);font-size:12.6px;color:#3C4F6A;
+}
+.toc-list button:hover{color:var(--gold);text-decoration:underline}
+.toc-list button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+
+.notecard{background:var(--card);border:1px solid var(--rule);padding:13px 14px;font-size:12.4px;color:var(--ink-faint);line-height:1.55}
+.notecard b{color:var(--ink);display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.notecard p{margin:0 0 8px}
+.notecard p:last-child{margin:0}
+
+/* ---------- footer ---------- */
+.foot{
+  max-width:1180px;margin:0 auto;padding:0 24px 40px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--ink-faint);line-height:1.9;
+}
+.foot hr{border:0;border-top:1px solid var(--rule);margin:0 0 14px}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;gap:24px}
+  .side{position:static}
+  .brand h1{font-size:27px}
+  .seal{width:52px;height:52px;flex:0 0 52px}
+  .credit{flex-wrap:wrap;gap:12px}
+  .docstamp{text-align:left;border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:10px}
+  .masthead-in{flex-direction:column;align-items:flex-start}
+  .askrow{flex-direction:column}
+  .clause,.related,.suggest{margin-left:14px;margin-right:14px}
+  .a-head,.a-why,.divider{padding-left:16px;padding-right:16px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .answer{animation:rise .22s ease-out}
+  @keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="brandrow">
+      <img class="seal" alt="Rizal Technological University seal"
+           src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wgARCAD6APoDASIAAhEBAxEB/8QAHAABAAIDAQEBAAAAAAAAAAAAAAYHAQQFCAID/8QAHAEAAgIDAQEAAAAAAAAAAAAAAAQFBgECAwcI/9oADAMBAAIQAxAAAAG/gAAAAAAAAAAAAAAAAAAAAAAAAAAADGDlUlNKcscV3XCTKHc3Iuxn0LLKOvGozeQmwAAAAAAAAADGBGdGhpdK17M8sdB9X1BH623Yd+I4uaMM8Yzjtftz3in4WhG9sV9dfJ0sZtL4puIGLL6VEYl0fWSrLTrUtkcugAAAABiF9HztKpY/Ns2uG/G1fw0KvMSTXceHe2dbm6LfHu/XD0nl5H+nB/TntO5LUXajmu1u8/SwV5pelKEtMNxbeqLDnD1kr6waXP5HPcAAACtqW9Xea7FFci0tT8Fu025PA0oh755X49yRQg/1aEx7cvPuPS37t48x59K87bHnvqz/AIcXv+Ekr/uYZuqCRyfxzdJ8+5KguMFYN18zp1aXyF+wAADGDFN2ZWTq8s60Oj6bGh1Y/wBvdSx+fvxPxyySOa01ct2j/sqi1LRa7PFvsbU0fn6x4pO5hen0LUhH55Ts39VhvvV735LdrV/av5/x2yxnTcAAORAI5BrHFSGyKymSvZyJNBEGo3P4FYEhF78X5Mh8/sPQu2GTPlt9+SvVfja1q7HrDyD7W1Ipz9nzd5rJ9W0oZLbQhWUljUn9Xrtm6sWmdMnq0lHJglshPRUn8xenIKR+gg0Aed4rKIvea7Nbkp+z61KxyEfettmLzSFzphL4l0a0/LrJZ0tqq1c5gfnT0j5quSez7E8++gsFUcOcecKW5KrDjchc41duafz7TU7E7PF7nn9mjcGsaubhB/fq7yf6wjWciBkwDztFptCbvXpnaVMWBX5OJfHZjfLpHJ3BJ4yhYtbbUf8AKbPL7fpa6JfjzvNd/wBRWRe6e5nGCqK8urm+byXUhkyhnLFYbWrJfoqlSDfjPdodl1a+sKvblAfXq/zB6fiXMiDkgCPV3chnh5mubrVg1yksIsasI9uJ7vU4F3rtydWh7B8msNgyyIS+Gf8AI0GuDTvCVkWxWNn6kR+fuE+Ty0iqLQ/L26qJFxptJa9rb/DarctX/clFiyyURl7MS4GuwAAfNM3L5wkk7A/aNaKbP3DrkhsgrCMfpv2aI/O1t+p6/JeidzzZvr9b+g1Wfl20cO44e2vD/lLZRX7ne3+FKn5RVO/XUmp6h2Od0YlwMbAAAAV9RvonzzaIf79Aeet5nldrqyCnzlD8qX89zjM/mAyzhvo6Up++ukb6XLlXPb8ay393vroWPE7QV6RCYfr5/Z46nJYuUFZF1VnZlMnchNkAAADEBn2d9PJ2Lyo65QX627Tn7YzesM+OtVZjRTbhK9+Joy2PmdL9en2Q4WtYMe213fyjcElEvvlsWqIWdm46/JMlekwyAAAAAGIfMM76UzanRddMRKXOPTzrty+nrVDWZs1U66WfyIO2x3LXg96wr/x8/uhn6n6Fjm+LIn3DIAAAAAAAAAAHGoj0fhxfy49SH1vLW96Wzghc0ZiHg03AAAAAAAyDDIMMgwyDDIMMgwyDDIMMgwyDDIMMgwyDDIMMgwyD/8QALxAAAgIDAAAEBAQHAQEAAAAABAUCAwABBhETFBUSIDAxEBYhMgcmMzQ1NkBgF//aAAgBAQABBQL/AMYwMgvWXdQ6ul7248fe3Ge9OMh0juvaJv7uB/09mR8K75ePJ8pz/wAjV2GpgJ2lcr6CKSaMOdLl+OGPvjirn3N2oce13hHLTEqp5y4vLeadV5TIlQ0C6VSZvJSjGDDrh6LFHTCsbPrPXtaqqyyy6/Azi198S+k6KNnOBqVqK+spCLOp32FGppP4hqZe4d6EYuL6ZHWPLqVrJr0FcEITTNh9Hz22Dg1r+PPdFu7f1Hz2Cumyyy27K4WW3JuaF1eDUN0sUcz1/Sc4bpVhZAgDCnol1jy9lC1sM7FAYozE3taVgMj5wxzUGs58kk7qXqVYRIsMleXnh4653ot27+k5ZwVLLLbb78GGvMLoLV8sRX0iAEjSwtc2rckmPCqaYxgzXh5PpHc896cZDoXdeTd6KwbSmM6TC0LDm5QF1CMuxdkqgiljNYQqLzw8c5l1I8f6PYBWXrMhCdlu17FMoCYLeoWEuAKw7aPODKcEX0a1rWs/TPGOfp+ILI1dsekcu3mzLLbD2AiwAKRj4Q4K9cfnHhWWMfoyjqUWy/attz4dAgp1bjnK2tfNeROchbNDtW5NPMFyyvmgI6r5hHHIpVEM9rW5JMplk+ZRzy3ml8pW8wRrL1jETKrovskbBwxuJsd1s1w5Y9NVpJAAdQC76TPe+g7IL0JPStSbRZBaC3BDZs9pve5ZQaKSV6in1evt+HUdnfS0Xxsgp3+7NeOt9HRR7Z55Bw4hbB7pDMKm866sB3XONlf0WhugFHP+aArdAp2ZTMOeOSKpl8t/Ux9BbEZNZcay19s7pxauTkyJgYkjbDnN/uy3r1g7d/ZCznAjLVzAbUwGtEea5wDZn5lV8id6pD85rINbST2lWsYu2TWopLcRP4+qT4NdAfeteGuW/qs3JMLaKp1noZSNa6+2da5g2YNbYB9QonbZz2/3GGjrgV1lXRH9DGFfPZGVhHJJUqaFVnUVkPL7y0PSDdpZrFz1ezs+Xrbt2dFiWj1HSUMjAmFnXUkDlQ9Jyecp4+eFGsdCInJZbqpqHG19r76hqk4c7uvomOe91rwjfbEcdlY1cELx6eQCf2bs5rOfnDT9Oruc8lEN0tW9ZDfuuLLtjvPl6Xfj1ecnD4+nXr6Fo/b6rjyvTeGugzn74jDwBbyiCz9Vfv7a+3aRlLiEfmWMuUXWMepzpSfS8uvW0xLiWS4B6j9U+B2eU0hYwBeeo7O5g68y3m8hvcbvl6T/AG3OTnqD2HRo50PSaLxek/2zOYjGc5j+gsJFAsmkY3Gja+3W7IhyquEtIOAEMt3hQAjDHzi9oz57nSaSOm/w2b+xltNHR1v+QsseTAs5LNf1Pl6XXh1mcrv+Y6ucQ0DvbEdivpvD8x5y/wDcyjqcDt7Vkc+PGNGvswEiesDRtYr1QVoC3OhbWJ1fNjJS+jzp/wDEYLX5rGu8jb2QfRgzfjyB5/I63u35esq3X0uI7vI6VqqdsWGqK6+fNn6vms5b+5LYNmWrRKVwvN0SjHX2fNLkyhV2V1r38JwjZENaAv8Aw6f/ABOc/XGfRAWCQS1N35YvY3fG4xdX5zr5WagRtSTxl0cMWM1miumVgxMYgsID0QsG1vW9DFXhkLGgzCm0ce+ze/HNfbpXrM11VdbRdwrgtotzf7sNPGXjnMSWN+Q8wXkdg9ItlQ1qatDIFOumG446zFnOgrL/AJ3AXuCVNcQShvRIrwbTl9JTgSsZhmtyjNd0es1vUqtftL/h+5tYf/OnmchzpiCOeHjJh0FA+W22334MNaYbGu1i4o6a5ZqbWytXxwXp0f0i/wCXu3jy0jmDW0Yayoauqyyq2gjN71rQR5QWwewEsygsYqvLLaqazetXD4c1NYZqUd/hveta+C9SFyZqn0TOBti9nVoljVXCqj6O/wBMdsvdGwRJDbkKR6yWH5PF2knXaztnCyq4L19JLRSkvGtWSqZUq7N31HOPQFr7vgtW3QMUIk3xP9GEOPHWtVVQS1IUlgselTrSKtULkAdBN4xgRdRwH0esYTEU5VbaOQiODPC6VgyXKilUOhQmblXK2hqjnz7C1vA8YUzqWHOig1C8zcdQMh1c0PWDryItJWcnMh30JVPp1xiZB6IhG2dmvWFodK1kxuaMc5A+VZ30Xqv3VZKMoTwMwheaqbCthcPaSKIgJME3ZYQZq8grRjI3ZQq09etXaor01MYM5DWFqLJXUtCaZGK0Ra9iG0CLLHCEbuL25eb3rWuWTzFq+l0HP6Yx3qUZ5RdcKSF0ArYWKRQInBNLoFjFir5s1Iou6YhNAFpvV0J2jRhaOlRe/VNa6Ay4yCAGsMtotYAc7SexLZlZ9s5znt27+p0HPxYx3qUZ5SPcXdC3o+chJlzz8cheSV0lcyxel87V/wDEgQWt7aXVXb3DEG0VpAO/bWd3OJQZunjyZy4xbfm9+Guf5yVkvrOEArXBeMI3eICIAPhvNqjcYClc8yp6pzVlfak6z87ZLtrst65vZmiGTc4LklQuRhCELKq7amPHxlJTytIln/J2Y/xAfLyQ3nP/APpZh6YKL0DkaXojvH0R2ejOytO2tlzqixUB/wCt/8QAMBEAAgIBAgQFAQgDAQAAAAAAAQIAAwQREgUQITETICJBUTIUFSQwM0BCYSM0UpH/2gAIAQMBAT8B/bZt7BtqmeNZ8zx7P+pjWeIgJ/Kysvw/SveU55/nPFZ/oEOCGO5zBhVfEOBUZXQ9P0HWPl7B1HWDPfdr7Sq1bF1XzZeT4Y0XvOrGY+EE6t35WZFadzDxCv4i59RiOr9VMdA/QzJxDX6l7Sm81HURHDjcPLxCr+cwsfaNx7xmCjUx/tGR0qXpG4Xcv1z7vb5n3c3zDwzKq9SiU3t9Fo0MImTjlH0HvKK/DTb5bfUwr5U3eJlqntLGKDpL33gHmvaZro9L6e0xL/FXr3EuTcvSVtuXXyZGYysVWYJZtXaZD7Ky04YfxKmatYZemwAHnbdsXQd5aNMd9e+kw7Nlg5PbZTYVUzFvNq9eeR+q0wf0pn9Kpw3/AGBpEY1npMp94U87jodxl6kYzsfiJ0Ycs79UzhvZueSP8rTh51r0mautRnDD+JWX2bu3/st+heZoZmB9pxPpjNKV3OByzDraZw4ek83x0s7iU1il9vsYwDDSMGpf+xMHiquNl3eZhB0052ZNdCbnMzuJPkekdFnD6dTv+IzaDUyvFVvW/vFUKNB5MuwIuvvKnDruEy8bxBuXvETc22aXUdjqIuX/ANLHybD0RZfRYV3udTKKGtbQRECDaJl3hdEg7dPLxBW3antMTI8I6HtAwI1Esxw/UdDFB26NDTWfaLWi9hLKms99BFQINFmRkLUP7jOWOpmKGFY3eV0DjQzIoNR/qY17odBEvB6HoZrzLBepl+UQvoEZi/UzExNPW/nZQw0MrpSv6YVDd5ez0vop6T7Zb8w5lp95h17l3v1mk+zVht2n5d2Mt3efdy/MHD0+YihRoP2//8QANhEAAAUCAwQIBQQDAQAAAAAAAAECAwQFERIhMRATQVEGFCAiMmFxgSMzQlKxFTCRoSQ0QPD/2gAIAQIBAT8B/wCakQm1t7xwrjqrP2kDhsH9BCfHJh40Fp+1T6Yb/fX4RKoqFFdnIx1Ztr5ys+RBNWU2ndspsRD9Xk8wmsSC1sHpbUo7vFY+ZBimG8fcWWHmFUVrd4S15iQwtheBfaplP3541+EGaW0+QnVVTvcbyLYzBfe8CQmiPnqZByjvp0zDrK2zssrBt1TSsSDsKfUykdxfi/ImQ0SUYT1DzSmVmhXZokorbg/YVWdvVbpGhBCDWeFI65S6aV5TpYv5ETpfBlmpMe52B11P2Aq83xSYb6Z0eV8N1dvUhIjMrTvYi8SfI7gjMjuQgTyfaurUtRLkdYdNfZi/DQp/2L32V2Mceiuu/Udv4uKewiS5u3L3PkKDETEecaLWxX9dh6B35ihQIkuJUY5rIyJRipw+ruXToYiO4HM9DyMPN7pZoPh2IFKbW2TjnEVcktmllBWLUQmd68lA6ZER0h0vT8hDUWnNYTyLnlmKDMKXIecSViyIth6Ck0frrynHDsgjzCVqdq0bd/KxZeoqjG9YV5Z7GIrMtlK1lnYVGIUVwkp0PbB/10egrB/5J+woqbv38h0vNJUtw16ZfkSGG5ybK0+k0lp/f9Do1FVFeeZXwtsPQUZHWG1x2jtmeI/I+BBmSyutRWWDySfsHSxJMtlHO8YhXvEjbAVeOj0FaTaRfyFJcwyC8x0zK9IeIv8A2Yo0M43zVa/Rcv7uevoKWd5r+fL8ae2w9BHq7MaM6ykjJZ3zHRHOrseolLwNKV5bKUm0YhXT+IktrE15jJChIeOWzvFapDazQolFwBbqYx3iulQ6RdCH4yjlU25ly4kOiSVJU6Stdh6CFR5VSkG1GTf8EOjfRFiklvV953ny9BWpNkbkuIQk1mSSD9Sca+C1kRZBbinDxLO/YpbJurNPC2YfZUys0KFMn7hWBfhMOvEhvGE9RlqNSk4V8wunJ+hYZp8Ys3F3ECTGaVuIyCSn+BLlojoxK1DzynVmtXEUyIpd3S4aeoO98+zQ1t7o0lrxFSglJTcvEQUk0HhUVjEaaposB5p5GF4cV28gmU+niFuur8RiPIRHK5FdX4Dry3VYlncxChKkq8g02lpOBOgqKkKfUbfZadU0rGjUQZyJKfMT4TTycS8vMLhrSWJPeLmXYQhSzskriJTkqXZ5WfLiG20tpsjIhU6nqyz7n223FNniQeYfluv/ADDCHFNndB2EFtuWySnSuYOkxvtCaXGL6RVHjbc3TWRC4Oe+aN2asv24lQci3JGg/XXPtIHXHeCSDjqnVmtWp/8AP//EAFAQAAEDAgIFBQwFCAgFBQAAAAIBAwQAEQUSEyExQVEQIjJhgQYUI0JScZGhscHR8BUwYnLhICQzNFOCkrI1QENzk6LC8SVEYGPSRVRko+L/2gAIAQEABj8C/wCjHpjg5kbG+VN9KoPhHTyWwRfWtf0k/wCqv6Tf9Xwr+k5Hqr9ez9RtjROOAjbzZZTRNnn/AK1HiftXMy+Yfxt+U7GXovN37R/3/qqI8qm6WsWg2r8ErLOiKy2vjtlnt56R1h0XAXYQLfkyyZI5/wBmPOL0UhxGHiEAyACDmLr1JV+8VbHi6aDXOfhh2kXurSS8XhMBsu4mVPbRd4YrhsnLtyGur21cYoOpxacT32piVIjPMq2d+eFrpsX1UgpI0JrsB5Mv4cikRIKJtVa0UBvvpd53yh+NJHeHvaQuwVW4n5l+v0TWVyUac0PJ61o333FcdNbka7+TTQ31bXenil50pBjIMaN4zgXAS7dq9lOTX47+KGCKZAhIA+e2/wBdMSmmWGQdTMjbKah6qxOPPAXWYWUGY5pcdd7kqb1prDYlxgT2lc0Hitml15vDZ6+qsXfmJc4eVqOBeImu6p57euntExKanA1keQwyoibUv7qx3EiTRMx3sg2VRAbIudbbKckxm4sXD82VvvhpXTd7MyJapTT8MYUpg9GZxV5h81CvZfPWeK533ETaKJfV93anZX5w94Lc03qH8eUMOxA/C7G3l8fqXr9v1uiasco05g+T9paJ15xXHDW5Gu/kFllsnHD6IDtWiXEnG5EhuylGRbi3fZm4rU16WbyttSCYaZbcJtG0HfZNq79dSe5ye+cpnRaeO66tyyXtZfndWI4Lo35HesgtAjIK5dF3XTUnbxpnG/piHFxMmUCZGLwgGtkv0dafhX0mYS8QfFvRNpDjLkbTf0luq9dfSkXBe6CJKUchOtxUVHE+0K7am4g+zizUqUiZnJESzY22c1Cv66xHC3MdjGksjLTEKtLzxsuovjTULFS72Vi6aTKqtupe6EBJt2+egkEw7pnAzBFVOf8AvWvZE3rurE3XpwyhZbaAdCvgudrXL8aB1XBhynjyA5bmmXAqWNMbyHu4F1ovJZaDDsQPwuxp1fH6l6/b9WUiyE4vNbBd5Ub75q46a3I138gRYzedw9nV1r1UkY4s6VKNLOSWmLpxyp+FJKwuQoCS/nMVwCuf20Xy/b6KdxvApcQoUpNK+y+eUeOZC9NOycIgjiE/R6DSAqpHYG97ZltnX0brVosfx437f+n4YmUE17F/G1Wwrufhs22OSPCH89tapqNpwbaH31/Scj1fCtWIkXUYCvur/imEYfN+1kyH6ddXwfFZuBOqt9G6udkl+eNHOxfCws8mU8Rg62z4EQ+/VWI4jMlRFalvI6kps7NrfxdetF6lrSFm+hIZc0f/AHJ8fN876SC80qtIlg13IOtFrQv84F/RupsNPjyWpYkoryWk6S+OPH6puW3r72VSIfsrv5BaaBTcNcoim9a/4TGGXKuhy3BOy2RUXRjv+eK0otOE26GtQvZ1g+KU99PwG3O91VtXVASF803AnzagkY+P0fhqLeNhEbUR7+d8+ikixhGDDTZHY1elasiW5NtdJPTW3ltFe8GvSZPnAXZRyO57JCnEnhsNd1sSU4J8+jbSYbFeGCMclJ2C+F3Q17ALeG3rT0UUuY6jbY+vqSpK4pB0WGyF0kcjPwjXX5t6fCjiSOkOtC8sePI5iC6mmkVpPtEv1SiSXRdqU5F/s+k0v2aTEpktiLIkIoRNMqavtWXb88aeFZL0nCZDmZ2Q2KaZm68708fZTGOQnxaZZRAcWIagryZdTWrfx3olBj2OgJ4gaXhQV6MceK/Pr2LK0Lz5l/akmUfXur84lMs9QJnWvCvyXV86B7K/UBL75EXvrm4ZD/wRr+j4n+Elc7DIf+CNa8PBPuKo+yl0bklrzFm9tXjzGnOpwVCs7sV0cutHGudbtTZTaLIGNjbOuNNHVpfsl8/CoL2LxyFcOI0mxct8q21OW3j7PNSw4CKkNwVF+YQ2RR2ZW0XpL17E66TBW5DjuIxWdMyTtrkN7WVey3ooI7AqrrhZRReNNRGeiCbeK8fq28ND9Xj3Q1T/AD+4axKO8DZSGMjYNmKc1nKi6u1V9VQ8iCYOv6F0C3iqLdey16TGCZX6Jw9dFh7C7X3PLXt+dVTZ0wQdfsCoSjfJt2V8afjMvIrzC2cb2Kn4ddd6Z00+j0uS3i3tf8h3D8NVUFpCbNzZz9nq19tRhezaRGRQs229qWttXRbUspGgR9HAs6KWLbxocchWTGMPTwwp/wAy15vn2VmjyEjQDBDF5ofCLfUoa9QqKot117qxrul5gRxLQsqRdJE35l2qXNqJ3RwOfEl89bcfGTz+9FpDAriSXRU+qfl7wHm+fdSTW4yy5c57RthnQbil1Ur/AMXqp2aOIuwcRhD4U2b5wTio7V27UqHhrGKvYjOxFMnfJndGmfGUU6/XZaCBD5sOEmhbTiu9am/dD38gSZr/AHtJH9Xfb/S36k3pTk2dmansxhjOsEGXUq5kPt4crUWMag9JLpItrCm33UE5wrOvfnCW3c5ahC+q6TQDmzbb2peRyG629lbLIrw60vv1cK0jZIYG42okm9Kbms7QXWPlDvSpOD4e8jcTFmVfhOW1Nkqa09H+moxSsRCQTYXZU1z2vruAJsvx9dT4wQnmLIj8NXW8qucV9P8ANSMqtyjrk/d8X4dn1COTHtGKrZNV71aHBcP7TpZK0DpNoKqlm2xtr3VFaw7GUiHBZ0bejTMt/GzegaeB9iJL77dQe/ALKomVgFST0bqxXGWejGEcMg3W9rar+/01apvmb9q0UXB4T8lwDyPPttK4DPxKlnZO6UpZJYnlgivovfLUzEkfkvM6MY4m+KCRLtXZw9/La3OjuuNDbYQasq+31Uoo23IGIIMILmsbgCD7b1CcfIidJgCNS2quXXS0c2UWVsN28l4J10mHS4EVoiQiSTGDRkG/XbUVNtNggALoCIpuTkcJr9bwh1JTC/Y3p7fQlfSzMZoykr3wJmP6NC12ThamIWFA5JaF1EkyGxzAKLqTX57a6mhCcRvn7FG6KK85PbVpsFC+0yXuWtHHcJHbX0ZjZbflI1fU00lk611/DkhNf9zP/DrqXNDuZdlC++dpjFiMgvZEta/i1KBmFIYeYjG+vfQ5cttnrWsGw9Npgss/Ouz+bkmW4B7674lNxMwmSOI5MeBxTvsyDv2U29JZewyNbWykhwje8915qULDDYttAlhAd3JpX3EALoOZetbJUWI6GtJCaQV4Cty9i05LxFSyOOK6Tbac5xVXopwqybKekOIqg2JOKicEqO9IVSckl+bRk3Dsv88KPEMV50x5NG1HbW9k366juG2rRG4BKCrfLzV1cgx3dbUls45p50v7qTCnZ70fvJ82HAHY5rvr9NHFwtnC8ggujyoTS37c11861GlE2remj6xXaip/vyQ3hW1nhRfMur8qX1ZP5eQV8hky9ie+ljxVc0V7iBnmydSXp9zImmLKyJdSmiqn+WtAPRYYBtPbyYpIIcyNMo5l42zU1ikGOwc6QgPnNdUdV06AhbUlt+2liS2FiYgCc9g/G6xXxk5ZuXdkX/OlTppuLpGob7ymvFRy+0qjCg+DaJHnF4InzbkmlfWaaIe1fheg7onZCORI0QRYyprsIWVVv20z388SrOxEABnxRbHblT971UC//IT2LyRXfIeBf81Y23huTSpNZMQPolpL3v6aKFpMGZdFsXVtn2Kqp7qwd54lN0czRkq3uWxf5eQCTahj7fypn7n8icjxrrtFJdX3koHfpaImZEKxOoip2VIaiYkU2MMiOaZjz5FLPdEXsSpn7n8ick9twUICbASFd6a6ZiYjLmtxB8GxMYfUEtuB3gqeVXho/dKTrX6NyxHo14itPsSxMZUYsp5wyKaL0StuvySHY/OyWUw8sNhIvYtY1KFbZWAa/idH/wAa75UUahtKqpZLK+ezXxQdfIDcxhHkE8woqra9OIjhJFBcjLKahRE6qZxLFdTjYWYY8jz/AApr+/T+VeTVxT213RPSTeBoFhkps9IdY60pXDmtHJIMhSSZIHC1W6Vkt2VhxYY3o4umJG0tbVztfIP3k9v5Uv8Ac/lTkyXtpGDD2UIfRcUsg2zONoqr56xUMGFkVZFgzVjUCqhqmr+LbROj0XmQcT2ckz7ge1aIDFDEtSiSXRaTDYEiU+05rWDGMtPH6wVN32VqVNSecxZDlsx9IUHYJfa18j8QjJvSDbOK6x66xHCAYzSClstknioiIZZl6tlCy/JKQ54xWyom6wpuHq5O+GQzOm5lHMnNTjehkQgliTQK9oHhQgBfv9urVyM/36fyryRmfLeAf81Y/IhwUmPlJYZZAk5qGCLzi81qKRIhw8bORqMLICMqmy19qVhUFzIhpmIkDoou+3VzuQETeae38pT3OtCXu5IR8XMn8SWoknO6XDL6osI9GZa/GzbfTQYEeBux5jrDjOl0aZVJAzdNNt8ieisFxFP2KxjXrHZ7F5Jn3A9q0qYDGPvPNlOUho2TnHJm2eelkSu5ZWktYnSxXWXoXWtTJgQzhxpORWmTNSXUmstfHkKc1D76QCTOmkyZU4+m1SEi4Irr010SQEftawInk9V+U2nQFwC6QGl0WnO8ooM6TpZb6+Rn+/8A9K8jLji2bYEnzXgiJ+NMT8aN9uFOkPyHNHmRFPUgoSjr8un8biaGJhUcbtR3x1vinXuqOz+zZzfxL/8Ankhta+c8OzqW/wCUISkK4dEwWxDV4U0CTyXkt60pHpEdQykii4K5kzbqilMNxpuS3pG3MmYfNqpJmE45+cspnbjC/lR63ikHXsrF8Fj6x1YlB1LrBddk9SemrpSPxjyls6i6lpG2xRp4E1scE+z1U2bzDbitLcM43yryzIpyzSKDpNiyC2FURd/GkdYdNpwdhgtlSpDU15XnI5DY122Xj6OReTSSD29AE6R1nfXKKdBodg/j18kl5tLyMRcSFHTim/3p6KJMOYhy4YtgwMZ5bESCnS4a1vUbDsQ7nX2ZQKriacbg2ieMi791TChMq9z8updSInN+NIsqSywnAOetd8Arjr1rZ3F2eb6iRGTpkNw+8mtKEYjCPy8Pd5rCrl0jR6lG69v8KVp8SwqHHVEu5lXJl/eS1NzcCUnfockEudmV5gttr+Sq27a0sZc0SUmnYJNll2pyIYEokK3QhWypSM4nq4Pin8ye+kMVQhXYordF5H3W5MNQJxSRSJUVdfmr9Ygfxl/41M77dYNXsltEqrsv1dfItKzByvu+X4g/+VE8+4TjhbSLkaiMfpHVsnV1065hTeePhTfesPgry6lPs29iU3D7pYD8RURBSUnhGz7f96n4ipx3wbJWYMkB1nmt6kWyatuWlkl0nyun3U1J7/qxmbIkm+bt6XoWy04WMzpMuI0f5swp81RttXiuu3ZWEYbhjLCpIfyK22CKKs/2ifPCj7mJL35u4ROYZKXxSvrbX2W+KUbD7atuguUgXdyXVUTz1mhvWFdodIC7KQMQaKMXljzg+KVpIz7bw8QK/IpvOC2KeMS2SlGLmmH9jUP8XwpRfcQGl/sm9Q9vGuaSL5uS60MVhLY1iKZQRV/V2t6rw+eFHheHOD+bFZL6ie4uW89/VRNwRiEZassq+Vag9zEFfAxrARJ5Vta9iX7VoWmxygCZUTgn1ZvCvgQ5jXm49tS8Abdyyxa8Ct7aQPJ/09tBG7kMPWLoEVp7EXhVMt9qWXxvnZTkEpkhwyXSo8a3UXfLT4f719FYplj47HGzbi9CWHn+fbRsvArbgLYgLalNzoUSQ8rJX8G2pIvEfRSSHoxx3D2FHBUc49FNtd6pJExJpXgdyWuKX+FXbfQHBETUhRUshCRDrTb0au3jLyhlQiRUuY3RFvxtrten5MqZptDmTM5dSVRPIu1aCM24DhG+se9lTnIiL6LLXhM015Nd321EF+6mxfXTxJAktxY/gwXQqgIibSq601Onsq7Pc/U4FudfcRJ8+mnp+Kqj+Iy/0yrryp5FDicqGjmgW7yjcVVvfs8npdlFi8R118nxywQfVeZdNa6/T/vQS2jVXgLPmXxl3389NS2V5jiX83V9UkZq6HJuObgO/kCQweR1tcwlTj8ZsWXiPNIaTcdtvbagewyLpnFcykuRTyp5kqMuIsrGl5EcEw1EyfV8KDDu6wVbNObGxdpNRdR/Pxrvll8haLWMmOuZo/Pu9NFLko2jjHgrBvvrzdW7101BWK1rjm666KKDgpfKliTjr1dVMaLE57d3RbZb6fOXZl2W31p28bLURiSGyuYSvYk6XVT8YsYnvKGp11qwDfblut7rrv21F0bLzivKQFOeFZRMlbm81eK0xjrjIi8yi5m75UJb5FT0+6lau4//ANpvmtB5/wAaSLhzY4xjW7J+hj9fz6qLEsRe78xNzpvrsHqGpkbEMP0DDd8pZFSy3siX8bVrp5yflWPbnoSXv1UUp7UnRBvyB5Dw1bqDl3B+yW/6pWx1PBz2l6+FE24KiYrlIV3LyDKinlNNqbiTgtaRlcridNpdofPHkxOWJx3MJht6Jxl/WMhzbYeHC/mpGu5nEtATraPfRc/omKp4vz21nnQ5vc5N2aZjnsn2bFp6bDODi5PIKGTEjIVk2cwrom3ilaB/BJwuISGBG2poBJsJFaVV9lDFzT3DupG4cJ25kq3VejXfDEPEHPzzvwTGIQOa0sTeYrc2jRYjGHNqltNNlINuwfjQRdLKxxxrU1ChNq2wHzx10kfEXEwuJa44Zho53nE67UkQHnMKioDbzBAzn76vtz6r9VtVJLgvaVpVtfZZaKTKdQGx3rWYkVuOC+Ca/wBS9fJdaXEZIKLrqWAF2iPX1r9WsuIiDLFOx1OC/GiAxUSFbEK7UXkGRGcVp0dhJ87KWDiDhw5B6kNo1BC+6W5eqmG5kRqQEMeaWhzL6E21P7rnBjmxIJbtOLlMWxXKKIuy/VWGsK+rkudIEFYkJnAELdl3IiWpnClwZrSGzpifjOaHRpeyrk2baYw2Nj2Osm9ra52cF47OFOCXdrObRpzRGTkQkQC6yXVUluX3TY693tbvjQCQaNF3r1eam4gwDlk6x3w3KlyLi4nmTbTmF4pF+hxJwmQlwea1mvbb4vbUDukhZWTBO95xNpmzD0VL7VlT2UkTC5ivAwKKM6QOcXta8z7Wq3OGngJxJEx9xXzbaTLcl6vFTZ+NaeWd7dAB6Ieb48oYliAWDpNNLv8AtL9b31EsMsU7HU4L19dKBgoGOohVNacne8dlXnF8RKTTNd8xLbM2dB7do+yhYmEcRzNnTMWVM3G/RLtqBiaPsnHjoWVu1l5w2vffWIYrNwyXZWhajI0OlUkTanN2XXjTKGmXRQlRL/tFLWKLv1VjcIMQaFl2bdxATMZClti31bNtql4YMvQBMhADiil122y9S5awRzDYbryQ8zagH7PLl6S1N0rLBwJGVSFzWqnay6rWts9FHAVzTN6TSpFvpcq8LbuOulZwiMTDOxXEXX/FsTspQmNEN1/SbRPt5LrQz8SbsCa22CTb1l8Pr9J+hkomp4U29S8a/P5QI1wY2l6dlaGIyLY9W/z8ikUfROL47PN/CtBFnPCJDnEgXL6U2VznGX/7xu3sqzuHNH1g6qe6v6K/+78K8HhYJ1k9+FWBIzP3QUl9dNRHpz7mmNBtew/wpSK6JSST9p0fRSAAoIpsREpW3QEwXUokl0WtJhTgtf8AadVcvYtJInGMh5OiKJzB+P8AVY0pP7NzIvmL/ZPyifXYw3611fH+tPw1LLpB1FwXdSocE3E8plcyLVu8Jf8AgH8K/UJf+Afwr9Ql/wCAfwrKGGyf3hy+2j74UVedLMWXYnV/1d//xAAqEAEAAQMDAwQCAgMBAAAAAAABEQAhMUFRYXGBkRChscEw8CDRQOHxYP/aAAgBAQABPyH/AMYxy7SJ4DupTkLiCeWaunPz/T02X/u/rU0s74ewNPdkFqtIOHb/ACXFQ0o9mp+VdP47Dl639Lx/iiALLcz8lIsNGdvAxyTWgu8TU0khfvRjvSiWU63VMkf6o6f+FuV9qFGc0PqKu+C6o7S1M5Gh6oso/kdvagNA4tpkW1061g6uSvRy81NqFMcogDrT0YqLE6MT225r9HasU8PvWT82UTFbD4+NanwQW6+umnprILP7U9c81gzBG4a+hZu0bNhyAVmZw3TtSz8Ro5dhKRDYvV0OcWiW22FwNK2UpWxkeyW7URgvuwewuGC/wpWEr2TJeJvqxNDCiFwA5uWBV5ppyTwQ3UC8riVBC24ZACiIMkTzUjbZQJy942k5K/7bu61akk71vg2/t7/LJ+TJ1+ifh4181qLKS/RVDQGVq5AmZ3DhXhtw2aA3kk4CSSzdLQMUJhXssi1zHdo0Y69gJsxnMy62aAkv4tYRqiZJw5nJP5BOECeBa0VpVpUuC0wyI82KCKSHCxsAigXGlHbjZtpCmk6Q4NSJEmC2qbVhn1nG6P0kWBd3R20GIMIJEr/FQEEG5yg4liBszvioqNdTJ+Ue+/oiKGrrNe/P9r8sn4nA33y34MtawEWL+vRKWMwDVNBWREoCE1UsF0lzfEINQgJz5ITeW22RVMc1JRwwxlcS50wTpybzBG6xjcvK51ouWsAe5zWSEmR/cUtWxoDwaWZfLRji/TXUygSQ/tXSKB+ZRclTuu1RunQbw5OdF0tmiWRLu2pDXua0icQUk6Lb8dUT5FE0GEyyf6xWr+oo+gNT0QJYpLgz2ruMPZ1/FJwDIzYeyJ6T6B4Tlm0qMRXoqg9w+JcFLwotkY6Thw3HUrAkjvEKZVLphyLUjThV63AjfiJ7y7/GfOPM8QdagaBoVDShuDvX/JUKwHvUMY9OOof9J2ilWU2eohiEUi0VJ4AbamY3FuRwYUWBRS5WgavFOfdFhgRFwmU0uXQ0F+kyBMH72Z9PCUIE9gjz+IGIoQkSrpZ3mrwdTFJQW7RsQkydoprZoydsDTt0lEqVCJarWrbIkzpEmOBxpj0TzNKWz2wthgHArC1vfqKnILME9k+9AjI3+UoBZdz6r9z+qyq/Tar6n+/Ks4/aEeB90a7KeeSSmwEpqDNS77Kb0pVQ29f01UqAzi9kZZy/RlSzE7BhcBcv85ajpzbT1CROEnne9bfslcul56NaKT3ay5W9GPwzXUKzQRly96Wkr9bFrR2ZsdelQ1yALql4p6INCCo1N3l1bsWjnMErirjZPBYpC7NGhYYMbWHPBamTbM5O8YzWA49ZDS8uZKNdrGq4Xy/tWjmeZr3P3XdSuA4ahF+hfoX0pYp1tDfdTAzHPS1me9OUmQRgkMIzUBGV+36rqMlWasXKOFkdpF6IHCMYjh/DNRPmWN3YeUp36rFkksEid7NatClGFJgWA6JylRHoDC1KYAhLeATRhWZ6Nn3vaerrX7HesXaWAf2MFe9htfJQg/VwBzOhncrF09Hw8zkdu5UdJogz1hkwPkml9Zu8BZnW9e5+6iUDLWMetRGFqhuTQ18AyItyhEm2Nb5T3Cne+NY5R3G0bmob7uobWhXtm96R8rIRSxo5ltBRavpzK/s/AFPzWT4C9LKvYDwS/FYvnuOMlVb1CNQFLizOEsby0OhCMc4GDSaM0pq4xYiHt30IzgtWJFTOcYVdQDFmMHN6u5Zkc6RwYLUO8muLitox1pSYwXBk9xJOhbJCkYSakVGHW1ZhC5EMu7XvH5rTUnse8v8AdAwcioMFgxF73maxciRAYPHo6NzBNzPQEVEs5CC2HSvRaKveWeOI6i0Qa3iUsSjWwRxKoPeEb9utNCtO22po9n+U0EfJqKf1p6SBgL6B+pTpeXgrYQLLSb81FipVohEvKkaa1JYA3fV9kdvTm1ud5jT0s25VK9i0zU+bo1nSV4Jz1qD++rD911rH0q709hkveSpFndiDtQPNkiL25LlSDmBCIAEAaVluDoir8Uqugu0lg0FIlzJajOeFq2ywLxe8czFSZRzEpJrSjEEi1IH070KVH4xx6WLiJ04qCnAHI2YgxbmrUsETmnceYJ6JAsBuT9n+XSQe30Ff/cVB478Dzbo1iaMLboncZCtHQfi/2PREr+GMiJ5iiY8jA1YigXyvV8wCsP3GnOay1joimsgNhavQ1C62XWl3jDGRMw9WO6tGjsqJOtpoAEqIKzoRcibs6XBXBGFTYEknXLWnylbpVyYl+kJ9ppjdVhkjjY9QoBohFaWmby+LlIMjNoiSeq9MooHWFGf5wE42UJWKYuMybRMMpHirbSobtepCxLFZ/pMHFwGSnhoiB4R52haRBYJE4sdk9luzURkGTNBOuykpV5Aud9ax9KGNVrySQG0i7ROleVCP+oqVuaJxET0DAwLvNaVaHv4MZQb9Gp/wRwIYWlz7YCm7gtadE6ZXVLLesD01pLKx4U61hAchmHGYi9yoMhsJdYYnDtUAxm+QDY3hSb3v6ftdla/xkG4v26egSauY6v6ownC0cZSZ5oq0oliYESFwWZDSgnp5FIfp6Oggi2xw7JrT6okAM3qO18yDuNLUtJNwZdorD0oWk5UJpZs6a4occn0yFOK+5raso0wLIhbEBA6604qJM2YQme4EZm/FYToiRBJSg5JWqa8ip0r/AKRwqRSEC+BoXJkvFHEcDjpW52Ptm1M7EGQdig49CMlCeH8lOWA8kr4PPoL+JPc+SU0THsGGMszuLRmrUH70hyDaRPsqJkvyRdZfQLFBrOKkyBtDUuDJY32ijymBB86EkTAdqYg0vNL11z36Vh6VDFRGk9LOCOaPwoFWTLdnoz6aVN4sBLOo0g1WLSswXWDgqKn2/on4QrYh8inZhlwcGEDDC1ItoFrs5pMIxMF7tQ4sIjZ/o9DmilvCR7H8im2W/DMdeaedEp4/fao1KMwmRJ0q69HSYnIySaa0HpiAcpmQsMtLOlCiTRbVLjh6rQHhSSouPcNy2dT9KiAZ2jXd8dalX8g5xPQ8FMFVXmsPara2eG5AztN5pthS+7hKGcBmyYFrdXzWle5+6K8gxpwbc4KI61q39+gUXr0zozhqeEobUZUbLtRuwkAPloWNS9OIyCIs5V0UVFroxPT0Pmr+XAzFzAAPmj+aC5/SBqVO4IWJirAX76jcvMI677rQUSRtGxyIwaAGcUFPCtuOwuNk9LgjmDuJSBEsWR6WOjxQ45kwO4maxdKJwquFJJi3riq0uRwkBryP+a0alF0aciezm/26W5rIkZXeODgt6amdtuvSEtPTu1GbqkJmeczUzEyYJlEsu268VFeZBmDZuTU2tVwF0OvzF3eg/EEmZLaC/Q4YqDbTBkijISlZbpZq3vnzcNwyL/Sikt20BCNxlbpo3hA0fZqOp6QpG6pVJ0p5H2L0VB+4LePcO9cTcXx9M4Shh3ahmG2l6r+1CXgv+27/ABRMFG70RpAUYvjo+ZLKukd7mNWZCg6JsZg0YqfW7NHHHxFJfjKZyekyurRLgR6BAfiQJUA3pXJKLRlfve0UqiGaYEbuhLgc03HQ4g31Nr5GxF1MY8xXqda83lcMzTLeB2cxyc+/AjY0SF/ddayr9RxkQ1Ud6B7peRGQthmRiKAiTqjUiLZuMxjtL3BcgEkpLoxOsNIstEhEk3StGzGiUhLep0AHJCRmdxoTCOysWLu5Nqnx4tSGFchLXwooLxr4pAiF12ClFIKWqhHJPDXzg09gh+wy+jSMTpYMBSjQ2cHc3KLO3Wg+naU2EvhsmCwFL2ctuz8hnrU1IJ5arkZO34phhUaB72Q7tBBBT+ohaP8AThNq1gopQHYAjr1mocxYQ2/IgTWSv8GBd0TlfJNZcJBLT7B9sxUI4CdIX8HRqbDk2ygobiBdxR12ViEBZkzWip5hM4czDYEpWxNWCoqhSEZzdvBxUfoDBb9W1WMmWtnBCNGQMKhxaZI+6rEENcCJC+KWQRv/AFz5LtR0JBc+51Td/onmG6l0dCLTa2xaon/Vt15WlkPuoWLGGHhrOIqTaK6tsddV34D0j1OGYPgkdzn8U7hsnFuXDj/lJxVkSyPoQazTqj2+MlKGQR977NtXoOshseq3NwanVpaAFzfVzraEGbMworou+6AjOgJzUhwv/LqjdYLipHF72TIAOzLcp1jji+WblazLcyJ4CZMOcWjWr5z2Idpb9tOYFYQ4sXQ51dMX5qrBzjcGmqkGyL61FriJ6AAtiIUGRG41kUJqcBq8UWlClx8vx01WkCQGaihN3dzsgOhFH4YmoMPIwD3NuxthAHCYFonp/phz014UaRJqm8nce9KpRK4ZXWVeXRZYKmq6BmIcjZYSxfSoqpKNKzXuwHNNAlVwOENGX5oKDwDidCMJnRoY4HNMFo6rFYnXRMTJMCZla9SOeURJEbpuIWvUlyj2CwXeHcXYKgfCXvNXdZN5ykKnoaUyMkizIZL6lCnJZZ73NoyVtN012kRHw35XfRQKsBmkODA/aO2x3aC35ERRyJj9AOxth10WMuyem0/rPnQOWkuAEtcEPQuNBtKLvKxsf1q+BVI3Eamm0FIeD9lTeOA4FS6GOGIDgEX2oXlMWXxAsLmGi+ikTihWyzyNmdqtHrkAxcoSQQLe9CBiqiimsAbuXvQfpQcsMcBJYss02ZuhHPtJPNIzGSazfe9b+gKkBrTi/Yal8eVY/MBBYiYhs6Pcq0n7j3h9qIB+Y3W6yvWopvUK03qZdyhpvsi3RMhINNSi473PLPirmL9KuuSng0aXHk/FS0Xv7gR7UmIwIGrZGCXtVs1mFEum3maNPEQwHSgWDCAclPJK37xuJ0v2pfyzCLvDly+Kj/EjFfEaGfPk/lEK+S3G9v4YP8Y0CgYmO68hRFU4naZ8lRpTln1HiQSlOl8xopG4uRCCWuvn/Nio/wDIf//aAAwDAQACAAMAAAAQAAAAAAAAAAAAAAAAAAAAAC7TSBAAAAAAAACEjQCzaQkySAAAAAQGaR9hW+XjS4AAAAiB2j/FdBMmNCAAAGiYL6XAaB8dWmIAAZXMwdcU/jHAJh2AApZ+Eh3YFteCdoBAAoZgDdvo1PMLwjFAA/Rgx1JcaaYP90YAAAVcFOmQExd/IhAAAAckkkSaHkXHDrAAAAqP17hR4mnAZCAAAAAZhexjyVA0iAAAAAAAAAmyvxAAAAAAAAAAAAAAAAAAAAAA/8QAKREBAAIBAgQGAgMBAAAAAAAAAQARITFRQWFxoRAggZHB0bHhMEDw8f/aAAgBAwEBPxD+theozUd77v7gOi94mqtH+IOM/CDaNm5DZe7g9tWI1q7Ygj7S4oT1gCAHg47ws2bOHvpA2Z2QE1nm3KdoFcLWFGfsIRTjbEE4U12yA5ECRsnGDuJwvcTeH1w+VbDpo/E3bfiI3oIHUHsv1ZW2C+f0TePt+4gYPf8AcSyuY2/EU8g2VcBKSUos0fUMvd18o2py9D7YErjQ++IIWVzxHR3fAla9D8RCqoZif8OMZHUZOpBI8fJRQBjnCWWuJu1WJV1ERry8OUdZbnwJXlke3CF/yiXLfEwOZjUXpisxyjI149ww4dWNo3SF3WfxLZq4i6/MEHn4EqQvBR8zi2w1BvC9rgroE7o8aepDQcFmLcG4R1WBp6c31BWCtfAjLRFYlKe0TdknHE6Yx+JW/PxavNvxiMuCzqa9orejiYC0n+SDqzdwepwYE9PgTHVg6xP0DfrEVaaOvzAbQJgxXKV5o8hDhOP9tUFphh8Id4osT0iI2mm/lxEqkHlLKh37RjoyjXvwPSUDxvCeiS6XCl9JVHB5aHgMfMVtbry5wkt841dzD53gNS8WtfSZZHeIfFcRB5A1f1K8US8+giN7WCmr48qU7GU9ytGaqTae3I4mWZdcZrDra6xQs86xHl7WYwZ4HnfHYwTD7h1G+sYqNRAv0Pr5n1UIGuFxcppCg5fx1TcTaO67Q2qgvSP6/wD/xAApEQEAAQMCBQUBAAMBAAAAAAABEQAhMUFRYXGBkaEQscHR8CAwQOHx/9oACAECAQE/EP8AVWCaWHS2m9j/ALQf1H1VtewfVA7ChOSf4Vis+mjd5bHGpQcBbPe55rcXMvVwUHBhTd64pRx7FP3LmfUUQURGQjiPw0Nmdw4Q3n9NJkJxvjEUoC/hNz+trj3duRrThbDLoW9tqm+a6v0cqvV8SN2x5oSw6v1WHHI/YVIquJRRiNqGwjtyceFQJ4HUf2ShCufp5fzI5S/yPmplN7i/RihYSuCrte2bN4Ce7WPBypGcRLw2rTLufVELbrPyU0o0w0dEEODSA2dggb205lqNvCalNHj8ngPvT6K45GP4UM1B7J3Rd6FTN6l/A3FkQsPGb0gJ4G6HdIubxczfFLbI4KUzDaSITn6ZqmwbtFqbySzDDto1YDa4Op9UZGP0H6zS5Mk/iRdRMTB4vR6gGBu2nsVJhIt+Rdr9lW/imYR2XJUYyrOgEGtQUEJsEhMaufTPXfYI3mDYjLpTHiApkRMpuFiYj5kUXsdP+T6S90Bbza2elOAoSTnl6+C9ikZND2UErRe590EFt8bRnxWY8LpZoKwQImAnBrP5k0ZlE5l/TNUyV4gOAyZQZdCTahSOiwXQ5AUC+pHe3ogXRTzPy14T7+pRtn18UgaEeLVFnQnifik2IeylwNdCWciAgaZbxcqe3dNuRacGHT0zUoExBIZsTKIBj3vQf24aFvRe1vPo5XW/dfijdWD7+pEoNsnmo5E0MbOHvasiSHtQQEC43s5E30pyrlQtzMOU/wDKP+BEznX0zUrlSy6G64KLXQvC24Dji5oiW+XI+32oSLqBT04ElEqhCy8dqmoW7/Gtajqx1m5Wd8e5o9Sppfgd+W9OAmJLkPXjwlozpi4C8boE9SalSaWyOuCw1xBsCFs3SaO5AW3haZXVmugobuxw3aZu/wCQcCizYN3BZ6e9EIzP50AWeI0elY74H4Xbbam8YyNLhGzg6bUk3hoNk6480NA/D90BFvmB4p2dsKW5N3tTKcfrbVbFjl+DdaAhAtFYeMc3V/kukCpng5NuJwqXEg/OJVsPNO5kqNKgPSfZbBLQgxlFJc3ByzQYoND9NTSOAeQ+XpQR/ReINag7oaYO1TSLgxQdQkVLzzIcRrSGfc/dM2Pl91qc8YSFrvKhDJmpOPd3ifNBH+IIQq8Px2o/9ao0E70gM3H/AF//xAAqEAEBAAICAgEDBAEFAQAAAAABEQAhMUFRYXEQgaEgMJGxQGDB0eHw8f/aAAgBAQABPxD/AEY5S0FuxrxAvvh4yZ4NYS9LXlh8HGcd1V4fsan2z/6+R6ID2A/jJwyzZR7ek895YrZ0k1dgPJURK8unf+R4HFcjQdNQT3/Cw1H6UVum3W4avL7muS/4bvGM3jD3zaoSvcFJnYTazfhjceHHeBH6ifdHfrkznzg4OUF4ru7p3BiXHQA8lKoBeCs4x018V+ZOIshRQH8DgBiIfUUAqsdG9Y/VYFhXQdxnZmklK8Xeqn7XHr3rjodaAPZMRUzYj8r4IJ1gIjzxjviljiqrQTvHpeKWdGkvKCO2IHnBkeNd7SHxouHI4/uLzdTvIpWVHH07PDk9EBRvCrL+kAABoAH0WL7Xqd1fwB0Magi0KIhx88PTsxBZjF7BAJRqEWaGa5mhvayBDCbSkmXAi8qABwQqrZODCkPsOzCIkxKYLiIx2hadxlqZpniTDUrfIJVFDSI5ql6QgQO1cuD/AMbxJSLhBigy55BgzbHJSwdXzikDC0PIqzcAlTUxqFucjvk1Se2h0GQZzFoERREaImxOnrNpNBvwd48eHDBCMbv9uxtyJkyN8X0h45ImgR2XlLTl8E0BoNGjDrPIyjuIHgNqwCqkyfF+ij5gHAA2CnOSZiuJSWjRArsGMhJSNjaHQyIBHzaU6qaYjDBKaNS/nl0GqkDjklprtFKwIrpOSjo+RQ0hgEAYG0DZqWjphkAEaZzW4QN/3QhBUDyRISsNJacQAtTBBOrBtbMSEEjoqICRMVY1jEBMINiw2lgudmoYCRCkKwConqmR7X0j+IFADr6NAz58/wDu+sPWy694o6n8ByVGkwl/ZFWhKBFNNyGHRraYyeHQqccANAQAAh9EFHyxemdgrHkAVBaLhgu+6dePLQ4Gkau0oNNI5dMg3UaPiBQwqAAghhKRCtKgwPVEDQsnflHYcqzt6beXOStgzE9ItXuUYKwMAC+BT+cR0nwZ/BiHJdNflj8s2xbQvs4HAxhaAohSPjSmBNa4EQNAorRAVM3pawYElFURpKriNC61eV0B72IAHGF4yTJGoloa02GjLsNUVuRP5z4SjrGulRoxEaN8nXjGSLYW0a908t7E5/Z2iwOQgvckeSus10j7ML/KdUgLoOaugFdZfjEE4Mwr3B1hCbXGRRbvKaaSNue/8VAKGaKgIrFwr22yq6A3TdyeWX6Idmu9RdKlF3VcMcQgAPtgvA/xkQ17Bn/oP98/CAHI8ofGdJ5N+8RALignkW8+1p7pTNL3LLFYB6CCuBUSXUBqRBaK2U4iSf1sfexWMHVeBcLuK1nkGihqYHDLIFgxC9WIOgdFxiFEzdEnpV7PhwA/ZbhoklpEeRMFPEttbReVF/A94SW1Acm23AE4rsYm4SgyOJRToRNpw1OUIxUCGChHl517vkn+PCEjBM44eZVJoXVTvaqiCsKg/qsv5TOnPDn7IMDmGWt+zGGNRwqP5cBGizBz2MH+TFKxWwP4crsCAX26rZgdOcgfXLfY+2GfOmeUbVGIojDPLMJTr0ookSKhHNBe6eSZh+tprBMPHGJRlHChDfRhQU2X4B2gEV1UmNAVGyPrqvD1YWNNciN+8FfOAgW/ssYifFwpktKEHxBh65GuyI0kfp0MwK9Oj0xCcJDsolymRDqUNgpAQISwzmazF86YBN63VVCl4wVx8YwBMZqJMdxKbHkwqzApQnxtJiDeGRy/iPosFizxlVxSNB9NCjaiaEzS9ZZgFnbBtec/K/2wot2eIZZryQcmika5K6q0RbEphoGinUSdAEIgN5MHGrw+NWCI3uFA2agIovK0Gm9GRWiWmIpsozaC1sWiYFRhD5Efv+zHGM8vpKO+2bPWVcAADK70K2eYYlQKvCIY1RMeAACNosd07p6LlyYANHhyVjkj3Tu3Kx7O+vjHkYK2btG1DID2tyihROsu4aAAnwANn9P6+hMhqtJARH2BHIALj10NhVB4TDMVdLND222u7c/K/wBsHzIAPbhXLSS1ApYOxIUHjC32XWQnZMeFfbNQbrRTmI6zwwqxCkiUF4UWhHkMFLpVEUiFJkyDEkTKrN6nlbXHbxQ7FZ9DjNwb+qUXax1UGqG1kO3OiYPlEtHzi9lTds0sGMoX7QcS25hUdkkaSWhidlmLb3aZDEjncgDqagTN13+D7xf1ECtX2/PP3wKNLLRcL2CFjrWxtNEg1Aqtbq6SIXQLs2mR6RGQcgC1sXyc/BP6xwEF+achV59dpjdxhqCl4HN2vZoKRTONdTb2pn/neWGyDQeAp+wTwFUBcb/vsA/WZAO6b4wI/Pn6AZJ6TKxgyotg8ux4LjOJ6Z+xuqtFQjxiwnkwKgjXByYisFkl5Q9LfGER0ncwoKnLsbvRrXI8w1OSUuDTj9PhZRBHXSgX4YHjLEpT9z/cs0Q2Uk5BIIGEboCwa7lmxO6AvWAZRIjzXkmy8fH0KaOf4f8AJTBgfo+gco6HQUbgadx0zAzlG1OCINApCLL8qtVVSqq5oHp/WLCagAKF6p7wXcN4JMFqxIeEs+MSbGh464iaRRLgDpEJAGgDOKNMoMe0g+ci1EuthbHR3XkBZMrDYp3sgo0ACkCNVsW8ACl2ww8M4jzxOB91fc84oN9xkBFSBBNGUOKS6EwKsilIV7HIMqmbDEpCkXjn6NgFylGP3UylnR+mCk+7lf8Af6EFYfpf6Kyhmh3IWgWmxbVJc5nw7LZ6VvgxqkDBICU6+hZMCAT204LO8Nusu+1Ik4DisQCV8Wk7zosXVYeBX4GfgH9YPoVxaZ+wX7YzYuBK6e0H3c1v1IXPwfm5cDnHVgWN4Jc09gf2wFfH4McIDuoUAxp8IEkDaFc7SpRYPqj8az+sMdlmhmgj7offKTRu6CNE5sRIrwhnSNKl5Iq1HJWDn2ZbjTbXb8/Sa9zfBj8mcn6fxvpT5zMiSgduuMkM8SQGmVitjR4xZ1bsVrwSWxCSFWXUHx/9PoNYYa//ANKH3wQ1HhPM+ACtAeQAH3w63DICSBHhxm4e2gsLjlNA6YJ8D+sbyzDdgG9wERBEOeVN7dFPv+biA1jJgWu9gLQa48/jCxP24GBBi2gl1ziJDqEzy5KmKUDALJ0UsDG0wCLXGhfN1v8AkwOD4wKzOh50ZqtEN2d1bsUHZcHDl/DcckdiXWNbEWK+EaQuwKxX6iO36WQ6r4h9ASeSpR4t7iftjuOxxlzxSvZrk3lGfqOgUR2Sq5kt5bs+ckHl8Qz0LbItEDwj5yYhdIFHakXatDbCFyZ7hCBKZNKhF/Ef1nKHAkkqFgLUAqimTxW0v0MGApUAKMFGyNZhBwxBDmKs5PjDEH+gTIkFEjYnKRmMFlCibMKQqJtTVVVqrd+f+8aEeXkYBotE9V/gcWBs3UkJr7aAoo4hIlsaBwcdrCVTeEVi2sSQA1QND6QXpLKpB/KYcfb9LHNWtKmvk/Czq9ec0BL8SB4axMlTq/QYJgjiI6IbUWjMhVXEYF1BTw0+QTe/pxQLLAbFeiDiEaBaGDgDsnTYPbfMJC7A7A8YmpPbFXhBRdjfAXnj0/rDL69702U2RC8+BwWyDjVgAlTBR1W0fnHn8Y3EqgYwSJnNb8wSGoKug9YVbTIzFCrMnNLQyRhHoZ9nDKpUj54cVQAujH/WUuUbwiegWqWRx08anmH0XOiOQR/gW/GDR/SEBKLNAkRIKBNDyDlKKVUnRsF+3OzZksUKK9w/JgRkSY2RkJ00I31hLIKyzRBak29hLBGAMw7Qkd+E46VMnpxoZ0CzzxX8aR2hLhhB0AA6YF4AeANK0ArwQBmg7KjFDYIhncqq51fGFQgLZV5RLeZ1AAd9ByIlUIxTT3h6wiGPBzNtVWrjz+M/K/2w1ZlAFKJBuTqGq/Y8CQWkZu/u7W3gA1n5+MFvZQsJPK06TyzSwsZunZT8MbKa3yNBXHA6TiXJegP21dAdjLVBjg0oKcPks3nhHziWgD0AG8AljClmv1kMEUhwiIbXjUPpcImmghGgBt2aDw3xB6Xcmrymca2Qwixr0aODGtRWSkHRJUinaH6GJAoB4gInrIGyequht6Y9jbn2YNGoIfGcj0xoQrYwNkNgUGxTeCf2srkae9lKbXoH5Y/ix8pi+iu3we82itWjc7HT4UdqJjFw5wDgSAdADo+gHQLykqx4afAcubdL4jBAku9XaMpW2rXjqAioVs4T0iItNNMqwVIQsa7Od0q/L5ZwASGces6/Wjac4emmVR8v2aHKMHCl4JoMitpUEDojUNUgQJA5WtVjkSieBut2gaMERsxuUHensEBpBOfomO+YD/2s4CBKrvbB8oe2GpMdM1o2Lwgd4lG5Tx6aY+neLR8+M/O3qkQMK5SW6s0InwymkFMwtjv8memNNLIaE+PpNPqsuc43wXVZtDzxe+A+owUWh2/Q6N2Aaak0r6LUQaQgjOSD9QPERshHWg7DOPwj4QPgA/aUmCqoB24i8r3RWjzs+A6zc9Yw8uhTYIWtKzhSdEdwsI0LASyOQ284MBYGYDS0pkmIqGR0IZRqZ/ibeMSdibBQIimHhGumRmBYjkly56hQ2iygomLiYMitUSjHPLrkCmKldqvgiAhbGJTHI6BqlCpB9iArDMespIJhKUygIMlBqQao0IOxKIMWWUJ3fEaEKWkqUMYrNUFwpeu0v1vDCiWv4+VoB2uX5nQumgE9lYpKvMFE54gAbQVTHnod61xAA1RnTwZVJsFkCCCBKUOx50aRLJST0WOALa14PAAh5X7SXdZRzDeAPpOsASAAAPBgh37aYkTsFRpSZRhEIkWdgCBCuLaNlNm3hdgaLHaYCx0DZoMQKujYQP1zza0wb2MA7qbYDfyn2bvyDo+RN4eIA10v1QBuSbGCWMTG1TggKPIqZb6uSdwHAiA6VFALAAXdQjIUqFKyaH2QEIOBQVbCTzgssCYCJA8UwyYi/vIrkq6qG3eAnm/e8Vaj3q9M3K2hlQUoKQWESK8BUjRLNFgT0A6AbBPgqhhKuy4WqaAWAuKe1v5qDarJjFPhUFp7tna0+gL+eMgSV5Kng9jDdv7I8T36KFejVPVH2Mh0UYgvJ/x0n0P0stXtA5b3yuw2ZNR+/wAzl5DQ8IgO53gf94MYHZSAlUIOXemLKLnXkmLIBikEO/IWVFWUeb3jrnhibaCKMFqHkr42gwhNQwKQXB3HbToSaYrCFZUeTFsSKBdXmL4FBOwXiLqwOmo8I7INcpIIKIilNHfeSQpj22TSMXuwUMZfEudZPBooG5aULFA08FRiFESiLzqvSqeCbTgFVxh3kBXs0aQ0HBUpfoAZmqeAy5QsBaIHkInQOVAPf7KBHj5y1g5IU03AeG49Bw6E6bBFmxE4+nONxlDlZpptiPzvPHfDEYq9zugJXDpx7ZaoNKEFIUgRXVG0Z9xKm+PsEtP6S2GPDDaxUlqRaRI7I8KYb8A6g6oUiADXFChq0j4F5khG7FHbvYLELtIQMvDeCD88BSTmNIBF0JN58Ic0mqEgO6mRG68qebLd12lBnLO70rNpbuQVUb0QEIFwRRYFspGCq7yHInK7+wAGGuMOuSp0B5xCJJorl7gcv66DArnflzj9njEpMAydIEGm4AG78BwviLYlijYj9Aooket5b90Bj63olwpWqHwnzg6BRVZCm4aDcCcXRRJoWohBYrvEsUizQ3cbSGqRwCsONcoBSK3V8MFjwsslwSkNDd0gewbbMq6FhAWsKTCBl1Ns1FVJc54WT+9quKUSCU14cu0IMkQ1cZFXHieDbpbHXrpgVFGjOy+TlJ32ZE5186wMJqrgMbbxty5X4DlN3fQwNueb+6gu8NhMRQcaZ4NnQhRa/wAQ9dUPwLwnOSDJNPON9pLhPecP4e+SI192H7gyKdVYo8qQ3jo+aEo/C/lnhGED8h/cwXOnh0fFnGYu5WPuD/edNefzRiL8ou2VVjCgnCwuNAIR2GMZx9/DcOOHcACBnppuOBCJibgLwb2E+WB4xY+fYro7BlNA8UDhByu/3uvolMjHjD3Mcdmpjwkp6An/AGw48fp3zp2wPy9M/wAsIEefrsXzgT/F11mQIGngZjcSAZfIIT4HEXLocScmo/OI25BMVkc5K00GkZ8w7x54FC2sFGyyVBxXg/ydSZOQyPlz5OV5cntyafedz/Rv/9k=">
+    <div class="brand">
+      <p class="kicker">Rizal Technological University · Research Management Office</p>
+      <h1>The RCW Desk</h1>
+      <p class="sub">Ask a question about the Research and Creative Works Manual. Every answer is returned with the exact clause it rests on.</p>
+    </div>
+    </div>
+    <div class="docstamp">
+      <b>Source document</b>
+      RTU RCW Manual — March 2026<br>
+      54 pp. · Sections I–V<br>
+      Board Resolution No. 1647, s. 2025<br>
+      Approved 18 December 2025<br>
+      Works offline · no data leaves this page
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div>
+    <section class="askwrap">
+      <div class="asklabel">Your question</div>
+      <div class="askrow">
+        <input id="q" type="text" autocomplete="off" spellcheck="false"
+               placeholder="e.g. How much working fund can I get for developmental research?"
+               aria-label="Ask a question about the RCW Manual">
+        <button id="ask">Look it up</button>
+      </div>
+      <div class="chips" id="chips"><span class="cl">Try</span></div>
+    </section>
+
+    <section class="answer hidden" id="answer" aria-live="polite"></section>
+
+    <section class="notecard" id="firstrun" style="padding:18px 20px;font-size:13.4px">
+      <b>How this desk answers</b>
+      <p>Type a question in plain language. The desk gives you a short answer, a brief explanation of how it works in practice, and then the exact wording from the manual with its section and page number.</p>
+      <p>If the manual does not settle your question, the desk says so plainly, shows you the nearest provisions that do exist, and drafts wording you can send to the Research Management Office to get it resolved.</p>
+      <p>Nothing here is a substitute for the manual itself or for a ruling from the RMO. Quoted text is transcribed from a scanned copy, so check a figure against the printed page before you rely on it in a document.</p>
+    </section>
+  </div>
+
+  <aside class="side">
+    <h3>Browse the manual</h3>
+    <nav class="toc" id="toc"></nav>
+    <div class="notecard">
+      <b>Two things to know</b>
+      <p><strong>RDIO or RMO?</strong> The manual records the 2026 reorganisation of the RDIO into the Research Management Office, but several later provisions still name the RDIO. Where that happens the desk flags it on the clause.</p>
+      <p><strong>Section numbering.</strong> The contents page lists five sections; the printed body repeats “III” and runs one behind from there. The desk follows the contents page.</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <hr>
+  RTU RCW Manual, March 2026 · Research Management Office · Mandaluyong and Pasig City<br>
+  Quoted for internal reference under the manual's own allowance for brief quotation with acknowledgment.<br>
+  Single-file offline reference · no network requests · no data stored or transmitted.
+
+  <div class="credit">
+    <img class="credit-mark" alt="Data Science and Smart Analytics Research Center"
+         src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHIAAAByCAYAAACP3YV9AAAmyElEQVR42u1deXRURdb/3Xqvl3RnX9nDmoUQDDthERAJm7iDCoPAzDgKMw7qpyLiggsq4KjjIO4CQkDRUVEWBRkBWSNrWLMAgSxAErIvvbxX9f3RIUknnaQ76cTkzNQ575zufu9VV91f3Vv33rp1i/C/gsnPJPqdvVQWVVRu6iwkjQTBCQAkEmW+XtLlm/zo1FdvDytvzX2gtkr88rMTusqWpM6yVicpqmTXD0UVTJ95Zi9NglkIwQB0B6AHIAPgAK4DUML/nBBbWqI8ZebaYYKrAFcAiGrUYQDJIEbQy9b4zn60+MDKYan/A9INRZwZFmq1XF1FKB0CQKIaPRACBGEG6/59JvMe6VkBnrairzeeVma8dho//pbvQUSyHXj1E6vMw0Pcnb7+5p/+B2RTQDw3+BbFlPG9LClGRa3nOdUEOeJnkGFQrXtlJhUPLDmNnccKoNcy1wlGKPczymNS1sYeak20YW0FRMvpmBjFnP41o/pBvEFtwbnDW29+dQl7TxU2CkQbx5NHcbnyZWujT5sBknjBCwTVj9tJQQ4I1cFVY66rKMkZpXhjQzqImiKIBKxCGxo2c//r/xOtrpIu64FANWdXjhDVWVECfO8FM8bYdUOAA4KD+d4O0oTY1TN+wXH8llQMxprebcYos12wiD75/sj81kAjuS0AyfOT7pF0KhRTFVwIeBBypzecruPi1XIkZZS7BUSbiBUhxYUsFECrALJNiFbVmncPrNWRtUAKnONSHckZZSgpV90nJSDJBp3U739zpNMjf6OWUD60SsEREKQD6cNdqud4ajG4EO5sGbwNcsfWQqdWL1qtp1+KJIK2UncRKsh3qsv15BRa3TSwAAGBhyaGYOlDPeavnpD+5YvrL/XTaqT+DAgAETdb+TWTVc3w0FLioGB2oiW8Qs0KpClxUHdZphGCF4aS3O6cRJb9FH4g0yWRIcqihRDaKkpaQb53NwoAt2iHBLz1SA/MiuuA5MzywNe/zjhYahK+pWbOajAsSlSU7bnMUyNm7196bvWw9W0OSPPJ/pGSyPsHo4yJxNQKSyAfiokJ5WTP9yX4vUHRv6U72cTBRKBKIJgnmPGmRgjCpnOih47w9iM9MXV0CI4kF+Gel06juEz1JwIguCOFyKAI6ptTIsd3fmD/wwHe7M/HPxya0ibmSOXkgMlMzTogUdlEVbVpmooVUEwACU4SFc1T1MxD1hNhC53SWLllpB03aUMBydu9WrEAuBDVrpq/Ab5GCf9+sQ+mjg7Bmp+u4J6XTqGoTEHDJqkAVDPKzOLmrOvK7m4zD0xp9Rwpku+KVMoObQK45Mj7IgAoCgAo7WWp4DXLia4PanRdJiF8dxoR2TGNOAyNYhg1WubnYmzvVIg2fTiI6dxmMhv1DB0DtGCM7KzRG+8IAGaLiq2vxyDIV4vPd1zBEx+kgojAXHEsCA5VRfuiUuW7yD/+Nv7sZ4N+bpVAWhMHjVLKE7YzUiQ774uwQAgOIhmgqr9TFEBmZRGKOfksP9Hjn+L01KUU9VVe+ZlbQmXLpZlWskzXsHORikXYe3I8+rpNkFgUjv3L+iGsk7Hh/ikcCz9Jxb++y2q0e89GD2K5habvxj5xqP/Ot4YktyrRKs5NCAfP/B7CquU1JyO/mZC6rgI8x9iAqG4fcgCC6xhKnraq+45ZTvWKly2nUoDiV0iYIxVTjcqECjIOdosLSwjAoCOEhng49f7qn67gg81XmgbiDd8TJ2NimmXTo++m6FoNkOLc4IGK+dRBiSneNUlH7V+EHPoumN/dkHt+Deq8EtD1AERtU0ASShcNFU4HoHEolIUZwjgCzGtEY+nXpFJQqsJ9ZqgAFwjffDh7aqsAUiSO6K6YM34gYfFVeQ3Oab8IUvA8e7D8p0LqtRUUPB/2flObcqE4MvWE1TYDBP0dcve1TbAbmp9QQgAmC4fZwmG2qDBZVJitdXqTyGzCk7/7HCnODQxXzWl7JVICVXs1BRT0d0jBjzpuveQLqcOLYN5xUDMWAOZzDqjMAUiAthPI506w4L+BZN8m8kDTuaghEMM76/HJE5FoF6CF4IAkAZsP5mLBxxdgttZ+38I1N/Wde2Rk4vsDfv1dOLLo7F0BqvnKj4Al0J4TFVDQXyF1fKFhBvGMhdxrC6jDUoBbAWEBhAKhlgLGUWBd10DqtQNSh+eaDKIbGNIpoB+9sxN6dzXC30uDAB8NfD01uH9MO0R2MdahyKrILzDN/l1Eq0iaEuhh+e0iwdrVbs4QKshvmpA6vOh8ZZIXpKA5kPpeAvnNBLwmQo48DLnn12A+40GyX6txFTbE0UQEreyYnFpNHcNIqOCKGLh4sWAtKlrFxo2SYn5yK4PFy97EUED+MyF1eadRA58kL0ih7+K/rwiYFOp4JOuIHkBZi3GkEvH6U7JkGlQTRHiPh9TlnVZOsqbNkg2NUFHhBXK5XhJScISHvsVEq8he7En86rOqUkMp8ZkCudv6NscLRIDZKmC2cKee9/SQGhS9PxzIRX6JFSaLinKzCpOF40hKEVIyyut7j6dnKeYWE61qzo8jGVO9qpQbDugiIYeubLPRsQTCg0vPYPKQAEiS404wIkwdFYzbhwfhnW8zkVNgrfO5rQn5OPjXI/A2SAABnAO5hVaUmXmdLdBIyBrm2bd8e0sBya0ZPau7FgW3QOrwCsAMbQQ0B8RnhN2JhdhxtKBObUblAgfPFuKDxyLwyqyu+NM/kqCR6xZkecUKrhcpdpxfJ03B0DlQTly8mHhT++f8HCk0purUIABg2javbkiM4KFl8NA5vjw9JKzfmY0126/g3lEhmB3XDooqGhTbN6767M7hvb2w883+/i1qfpCu40W7hpEGPPP5/wrdUqtheHVdGjJzTXhxVjd0CW6ai1QIIMBbxgeP9YRBL0U9+m6Kd4sBKWv6JaiqVFoJJkmAKRE8/4c2AQajpk3k14sVLPr0Avy9NHhpVleUmxsXyCUA6DWEDYt6o2OgHn9791y7L3Zd+bHdtF/fGzQ3YVTzc2SvfxVx2X+pJNvPPDx7uS0o+Pc0LYRweLl7IHz9ay5W/5iFu0YE448T2kHlrv+HzIAPHg/DgDBvLP78AjbsytFwQbFWK+ZduKbs6nT/vn39/7S/Z7N6rkTWXwxqzuYzQiihVTO2CdThNUghf20x4EwmE9LS0pCamork5GRcvXoVZrO9Bu/h4YEOHTuiR/fu6N/vJrz+7yKs+08emhrW6u8tY8fSm+Bj1GDkY0dxJc/i9LtmK8fC+zvj2Rnd8MOBHPzlrWRYa863JEEiNS/QRzf3zGeDNzYLkABgOtFrvgaF79gNRtJBCv8VpAttVgAvX07HihX/wtdffY0rV69AURSoqlon9zHGIEkStDotyG8AtP0WgyRNk9rAhcCEAX5Y/1wfbEvIxd2LT8Ool5x4D/jj+BC8+UgvJJwtxG3PnYQq6gaAAHO7AHn6qU9iv2kWIAHAeqJzskTmXtUd5uQ/C1LnZW4Hz2KxYM+ePVixYgU2bdrUeO3Uuzt8Rn8Ekpq+lltaruL9x8Iwe3x7PLfqAs6klYKxqjnQkXLjY5Dxz7/2yrOqwhr39ImQS9kmJzRqlISG6Hr/tnJwerMAaTo+OExm6UmCq9UayyFFHgPTdXIbiAcOHMC8efNw6tQpKIrSNDPDuwd8Rn/oEMgb64iOqKGRCLIDZ4G3QcKed/qjU6DOqQVnW6SdOBg+55Axt1CNrhGiVMdLEjSSOHj1q+GxzQKkECD1ZJe1gptmVDdvSRsOKXJv00d8aSmWLVuGl19+2X32Yh1ACgFEdPYQT03rTGbrDY+sAAQgSYRdJwqxcVd2LU5TVIFnHuiCZ+53fjrJKVDQfeYB6DSukF2oPnrt6Asbhu51i2enxugSppSeL0qlZ+8lqDpRoQALSzJEaUKj42oAICUlBTNnzsShQy2zj9THU8LXi/tQe3/HInfqqBAcSy1Gcg1/KREaoRnzivhXyRVqSyrxOAB73ePZqVH0vf5zXjD9BcZqVMcbH5qflJSEIUOGuAQiYwyyLEOr1UKv10Ov10Or1UKWZTDWcPf0GgaNVP9zzigzzVkUlU9o0KxptBJyZshQjXox0m5zDfMGeQ5tVH0HDx7ExIkTUVBQ4NTzgwYNQmxsLPr164dOnTuje7dukCSp0oZMTU1FenoGDh06hN27dyP1ihVttSgqBjYLkEKArIlZMxW7kFMTWPuXbR4fF8u1a9ecBvH226fgpZdfRp+oPmCM1cl13bp1AwDMnj0LjATmvPQzNh2X2+RCjco8SQihISKrW0XrkSMDZIDfZgcu8wEL+rPLdWVnZ6N///4NgjhmzBgcPnwYmzZ9j5ibYpwWnYwxgCQEtO9hS7fSGJ3gdwZSCIH4bakhbufImwyaUTIpXaovh5LvHbZochfLI488gqysrHqfWb16Ne6//37odLomEaPR77YCruwXHVzWZCBF9lRP5B4OUKhdBCl5fxCWS9MUu+4RmO+dLjdu/fr1+Pbbb+u87+npiW+/+xa3jr212QjEuWgwDKSuQUAtNCIIHFGdffIaBWTBpdf9PAs+Gc+JT7Zm7Y9m4N1k7XlvEKBS9f2GApD8QV4jXWpcZmYmHnrooTrv+/r6YufOnejfv3+zjvTcIgUfb87CszO6Orz/89HrSMpwzz5V0UgZrZfKL7uk7AghCKlDI9Xy7NdY0T/vIIkDFdsbBQDFkX+Ym4GQh13eIfXee++hrKysDjuVsC4+3q0g1scMy79Kx5INl2vvDwEgM4JGpuZvRL1SA7+4BCQ/FfEkVwuXyDLXNOwR47Zwfl0Y5OCHXGpYYWEhVq5cWef9f/zjH5g8aZKbNYZ6vD6M4KF1DSxGQFgn18Jc0nPKgUasi3posM1pIK0nIp4Uat4y4MYexnooIgSEtjOY1ziwdk8AzOhSw5YuXYrCwkKH98aNG4dHH320VZsDXAgM7+2NO4cH4cp1M05cKG1wecxi5XhlXRp0Gheia0Aw6ih1fC/fLSudAbL4aL8giKtP1xq0QrFxneRj20WlCwfzHCLIOIzII7xRinlRURHee++9Ou+/8MILkGW5lscnMTER6enpCPAPQPfu3RE7LLbWcy0DItDeT4u1z/RGcbmCW548hvNZpgbz9xABHlrmVJ4fUaGEzbw1BMv/0kPV66QSpzhSJ1mnyxo1yG4O5OWAz51gftNAhmiQJqCC85oWM/Hrr7+iuLjY4b277roLI0aMqNQUiQjz58/HmjVrUFxcDM45CASdXoeYmBhs374dXl5eLQqkTkP48Ikw+HppcPeLJ3Et3wpvo3sHlKqoWPtMb0wZFgQAHYUQOiKqN/aV2eR96QRUj9YgCaz7t5C7fw7md5ttwZh5usU03rp1q0N1noiwfPlyO5U/Li4O7777LgoLC8ErkgQKCJhMJhw8eBDBwcE4f/58ixn1VlVg1rh2GNHHD/E7r+KXEwVuy6Rlc8UJhAbrsOft/pgyLAhbDuUi6J5fdb3/mDBz6uLT2gaB5KQLtqMteYH5jG2WEV2XQ3zgwIGVbjUAWL58OXbs2GEvPmqIUpPJhFmzZsFqdcKP2sTgKy6AW27yUd54qAcOnS3EYytT3QqiReGYNioQO5bFoG8PL8xfkYQ5y86BC9LkFPGP95zK/+kvb5z3qRdIEtV3CQtAap6g4+LiYiQmJjq8N3r06EqXmxACy5ZVRRu0b98eO3bsgNVqxfXr13H77bdX3tu/fx+OHj3a7P4Zg5ZyPng84nRhGcffV6RACPe57mSJsGBqJ3z0RCQsCsf4Bcfx+c/Z4BX/IbgCRcXoLcevfj568S9ynUDW8mw0k0/qypWsOrln+PDhlZ93796NvLy8Sl/pTz/9hFtvtXl3/P39sWnTJgwcMKACdGDNms8bNhe4qVYuHKsqYFWqLkWF3fcbV5lJxTvzehpC/LTdn/8sFcmZ7nEQmK0cHQM02LAoEotmdseWgzmIW3ACB88WQ2K1rVqTVb79QpJuufOeHWoeN/H27TvqvBcREVH5OSWlKqdQdHQ0wsNr552b88c/4vCRIwCAtWs/h7+/H2bM+AMiIyNqPZuXX4C1b80Der8IMNvqjFYm3BLjC1215A5lZrXQQyd5UzVm41xgYJgn7h0VYvxkaxZW/3QVWo17sorc2s8H656NglEv482NaVj6ZQaEQN0OCG5BqZnmhc3Ytz45fvhvDoBsGf/+5cuOPU16vd4OrJDgYDtx7GiVo7pXqKSkBEuWLMGSJUsQHh6O8eMnYOzYWxATE4MuXbpg8qRJuHYlE/5Rtn5aFY4PH4/APSODa1Zbp0GclF6K19ZfcgpEgi0GSCNTLZ7gXEBihLm3d8Arc3ogt9CCee+cwb/35jqXMUQIbblCswHUBpJaSLTWZXbUVGJi+lVlz7xw4QK279iBSRMn2rvVli93TPCkJCQlJWHlyvfg6emJgIBApKVdhGSs8qXKjDA8yscl3/O2hDzkFSsOA7FqlhKTivfn98Kt/QPsgpgJqPzerb0HDicX4Q+vnUFOoeJS2herKu57/K39T779RFWywha1qDMzMx2aHfPnz7d75o477rB7ZvKkSVi9ejViY2Nx/fp1zJ07F9nZ2QAAjUaD8PBwZGVlIi+vKgeuoigoKCioXOeUamkGrpsGTnljBHBztA9mj+9Q73Pf7cvBw28nQeWuz2QKeQTsTlJHAfixgTmyeYCcMmUKRo8eBSGA1NRUrFq1Ch9++CFmzZoFAEhLS8OYMWOQlpZW693Zs2fDz88PxcXFdqGRcXFx2LBhA65fv46EhAR8+eWX2LRpE1T199nGICDQzr/hXWp/evMsANYodURwK7ILrHc5ALJl5siay1bvv/++nX05evRomExVgbs9evRAZmZm5W/5+fZZp8PCwrBq1Sp4eXnBy8sLXbt2xbRp06CqKr744gvEx8dj//79Dv261AiI3PmkEABrpM4kuAqtRo5yIGRq/XWzDeecnBxkZmZWmhcAsHHjRsTFxdmBOHHiRCQkJODbb79F37597erw9vbG/Mcew8GDBxEUFFTrPyRJwowZM7B161a88sortUEUrWPVv7GFIGCy8mAnzA/h1vg/IQT27t2Lx+bPR+LJk1AUBXqdDkOHxmLs2Fvw/Av2eXmmT5+OdevWgYgwYcIETJgwAefOnUNJSQk0Gg169uwJo9G5FZe4uDh4enqiuuWnCpQbdFIZgIC2CiZXuL4WkMIR37sRxIULF2Lp0qX27jWzGbt278Ku3bvsfl+0aBFeffXVeu1MV0p4eDimTrsPq9Zts/cPiObbC+iM565ppjpBq6XrtTmSajp3uNs69dZbb9m52+qzvb7btMnO/eau8tmnH+Ny0TM4ahYgAIxBZ7bwYNdI5+xzhKv5Dft+LYqArrEbw4hB4SKlth1JVGIngdWSihyrTfNglJWVYdmyZZWrHQaDAVPvvRdjb70Vv/zyCzZu3IjS0lKbYtOzJyZMmNBMPELoN+4RHN2W0dymMoiAXcfysXbHFQyL8q3Feaoq8M43lyFLrFL4GfUMIX7ailYRsgssKC7ndXM2k2HUW7bVBpKXJxHDsMrG8DKoaX+C1PE1kLZ9ozu1Z8+eSnsPAHbs2IFhw2x/M3PmTDz00EOV31NTU7Fjxw5Mnjy5eeYUrthzF7k8FpwungYZ81emwt9LUwsMlQMFJUqlL9XLQ8K/F/dB9/b6ysFVVKpg4sJEZBdYHYpgSZjMMd38N6XU1Fq5NmQl52SvQBf+AOV0OJRzN0PNeAm8ZD+E9SrATU53KCnpXOXnsWPHVoJ2o8TGxmL8+PGV3zds2NCsul6lWLOKOvPl1FXyil3b1seIUFCiIK/Y/iosrcqDrqgCsVHeGBDmBT8vDfwrrq7tPHDvzUGwqo6nOI3Mvv9qcVReLY7UqKWJVq7dy8g8olLPIQlEHoDpLITpJETuCkATAtKGAh59QV4jwYzDgHoyN6rVGmI0GitX/auXgIAqxfHq1astovHJMmH+eym4c3ggGFXlMhcOLEKtzDB7fHtMHRWMz7dfQ7mFu7UtdSUi9DXKjnVOIu4ps3869C1S1GmLSLnjYaUs4RCR6mm/yMxgO0cTgJIDoeQAZb9B5H4ETkaw9ovAgh922Jh27dpVfk5MTISqqrX8qgkJCZWfqy9lNWdhREi8UIrj5xsMhYGqClzLM+P5B7tj0YwuWPDxRfeFR9Y3FThsuAS9zD9Mio/dV+tWJV69Np3hcsRQQfo9sgGQNfVNC1SRaN4EnrUIouy0w6eqx6WmpaVh9uzZyMnJsYmqvDzMmjULqalVJ93ee++9tjmiqKjFAG3o0sgMSzemY+Ouq3hkSic8OC64Udk86lKMykyOraBhvb3R3l8D642dUkyGUYe1mV+OmOewL9W/6KJ+OS1HXx5rxcChVh60lpMsZLk+m4cAcKhXlzq8GxERgbi4uMrv8fHx6NGjB0JDQ9GtWzd8/nnVgvDo0aPRu3dvAMDcuXPt3He/d9FrJSz67CIyckx4ZU4PhHXUu6VeiRESkopw8UrtherhfXyR8N4gxA30g5XLCDTSK5fiY2c1WheznB45mETubVCLYgmiJxHvyojD/lwPghR5FKSt7fE/e/Ysbr75ZuTm5tb5H/7+/ti1axeio6Nx4cIFREf3gRDAli1bMWbMaLcQ7f8+SMWqn640OnGSygWGhHvix6X9cDS5CBOfTYSiNn0NXgjAoqgw6pktrEMAJSaOebd3wNP3hSLQR4v0bNPqLiEe9R7P16ChqI36NUHT5+wLct+HJpZZPQcpHlFRKgw/2E91Arzge4fvR0ZG4vjx4xg61PEG2MGDB+NE4glER0cDAJ577jmUlZWjvLwcEydOcJsmS27gnoPnSjB/RRL6h3nj/b+HucUaJQJ0GgmKSrCqBIUT9FoJn2y7ipGPHcPWQznoHKyf1Sz9E6mPBIvy765V10rh0Q9y2I/1vrd582bEx8cjJycHwcFBmD59Om67bUqFncfx5ptvYsGCBbXee+211/C3v/2tSTGsT36Yis9+vNLkVGYSA9YtjMS4AQGYvewMvtt33anF5sYWk4Xj2Qd749lpgeFElOxeIMVippz8dCe4uUrucRNY5DEwfXeX6yspKcHcuXOxbt26Op+JiemHJUtexaRG7gl56qPz+HTblSZnvhLClppl3z/7I9BHg7FPHceptFIHwVLuKyp0GNlb++APS2LWNlq0OhYHizkj/Tf22SIl8KyXGkkcUSuGtWY5fvwYJk+ejOHDh2Pnzp0wmUxOLR5brVZYzCakJx8BuOIWUVhUpuKBJachAKx5OgJ+ns0baCHBgoSk4sXNMnWI01P9VWXfZUAxVt8rKfVOBGnauVzfmTNnMH78eGRkZDj1fM+ePTFw4CD06xeDrl27ITw8DJIk2+ZrznH48BGcP38ex44dw5GjR5FdqoP/LZ+6JfMVYNvI8/jdnfD8zG5YtS0Lf3knuYorqfb0eSOATGJwMc9OlZTt0VHbO2HFkItu1wEsJ7okS2TqxXk17bVbPMi7cVHq+fn5GDJkiF04pHNcQjaPEVEFAWtniKwv81VT5q8vF0VicmwQDpwpRKlJtRFU2FOWiEEjUzIjIR04U2R4fcOl9uTyXC1UbyObeHHdCIeiq9EyQTkdPVsS13rZb8ETgD6i0YTx8/PDwYMH8fDDD+Prr792STS7O62nc/Ylw/99dAEjb/JDbG+fhh4Pu2EfHjxbhF0nClyDEUTFpTzArXOkEFMlbs1faAciLwcFPw7SNu38aH9/f2zYsAGrVn3WotvmhHB8NewdQpX3xcnibWhcAAZjUp0EaRSlrGeTHtXoLWFK9YUQXU+w9s+4haiyLGP27DmYMGEi5syejX3799cZE+sOAP29JER3M9Zy6BMBl7PNuHDFhN+9CCEAtcRtQIqzI8IUc8qbSg3GZyFPuT0Wr127dti8ZQvOnj2LNavXYPWa1fV6iOqng2MN10PHsGZBJIZG+tQy7wnAtQILJjxzApm5Fvdh0ghHAjHiQUYpK9sdolUIkNWS/iJQLThLcEAXBuZ/f/Oo3pKEPn36YPmby3Hp0iXEx8cjLi4OgYGBMBgM0GjqjpfQaDQwGAwICgxEUJcBDrNyeRskhHUygjGCVONijNDeX4dgH21r4MiymO5B59zCkZYzg3oznn6fHesRA+vyfrNt/KleDAYDpk+fjunTp6O4uBhJSUnIyMjAxYsXYbVaKzbDEiSJwWAwoEOHDujcuQuioyLw7OorWLX9auOkhru75ipDkgyDlv8Yv7hXkVuAJGvu27JsfxA2+d0PZohu8QHq5eWFgQMHYuDAgU6KJgd2QVspTMKMKR3mvvFFPY84PYhSJvYgKhtnt+pBerCQ+fhfaU4OJ3hqlRVvzAjNrxdrp/19lqtRUvX0zcIMCpgD0nVvG8QTjZd19DviSIIXd/DGGw1q+k5XyK+FVrerCEIwv7uao58tjmNDXhZ3RQS4DDiRqWOQxx0HPhiY2aD0dZojybOoOmRCEPGiX9DWy/UiK85n1X8GZ6cgXe3zOZrEkU6NfdWox4wTHw10ishOc6QQIceEqOZWYjrwa8uIPIeAeca2WSAVDtz+/CmM6+8DX6O2wsazeb0lifDSrG5Ys6A3hj16GEkZplrKeUGpgrOXSzE4wrtethewRcwpqkBWvYe+EIhQGBqin3Hk/YFbmmXatZzoekJmZX2rrx4JyRdyt/Ug44BWDdiTH6TiszpCPYSwic+aLjmVCwyL8saWJTfhWr4FkxaeQOZ1ix2YQgDBvhr0DjU42ENj/9zN0T54fGoXxP98BX/+RxKMHtX4iGkgSRL0kvVzg6e05NzHQ5Jd8oa55jvrMhs8+Wj1YD1SC6Ck3gE5bDvIo3fbVCIJDlf5NSD8llSMx99Lxor54Vj1dATiFiTWejen0IrdiYUN/s+2364jvIsBM25tj0vZFr70y8uqRiJiDGU+Bqxt50/L9v5z2OVG9cHVF6wnw1+VpfxF9ik/BSC3h9TjG5C+R+OUESVPEAGQ/KmlObKhUmpS8ewDXfD8zG74bm82Hn4nGVa1iuWInJv1bixTbl8ac71/L8//W/j+5e+DAxk9Ma1zXlP757KvVROd9JwlMcqo0eQ8plirNVG5AjXlVki9/gPSd3Ntnsp4AchbTSAGGIZB6vgqSO9es6YpqopRL+FfmzIR1dWIu0cGIyWzDB9uuQq5YiE5v8QKlTvfhrtfTCy5tGH4mt/NNK1oDBEgLCd7fKxB8Z+Vmr5oTVfIPb8CtF0arIkX7QG/8iJQfgIg7Q3WhOAWMJ/bQAEPgjxjQfVsS3C2NDUcUgBQFY7NS/piRLR9ezJzTRj75HHkFCpOeSpJ9kAHHyU28ZOhB93m/GkE8gIANLmd56rC/2O5ZsJay3lYU+6CMNct6oVaAiXtEfC0mYDpdBWItl6CJANE8c/gl/8ENSUOatZSQG2Z6PN6xSIR/r0np9a9joF6TIkNdMHeFCg0kVt3Szd6AySN2aXIfc/9xap4bqwZhEVKBpSLDwLK9Rrtt4AX/ADl9E1AwVeAMNfdBGK2A0YtlyCy34ByOga8aOfvJ19viK86mutSBmYh4AE1v1UAWSlJ/frP5vD9Uq4RCkOmk7Cm3g1ebtOiRdkZKBf+AH7pzyBRDJD98pOsBWQjwWFQAGkBUQw1bTaENaeRGIo6sRWuglmX6ut0Y1T8/f6OZ1sVkNT5q3LtTcn3K1avrTUmApD5HHjScFhPRkFJHgWU7K6LHFaL4rcM+umdLKrnZhCZHDWVeDlE8X/cwo2yRPDzkhHorUGgtwZ+nhIaOCILBKCsjrOVi0qdD7XUSjxt3m2hbuVItwXFyNL4+xRs/0aWi8bZmSbEQDy71ik4RICkIShW7TbBurygi953GEgCgCnmpNERzJz2gBB8pkzl3dQbm3CJQZQmAP73NQlIq8Lx1iO98GCc/W7sd75Jx/OrLtaZd1ySCP85mo9tCbm2cyMrnG3pOSZ8szfXySBlgkamtc0xh7tPxRejZfVU+nahFo9pWHGQSkhuN0eOOvZ1/d6kziUkzFW5WAwDIff8rpZobqg8sTIFq7dfBWMElQuc/Www2tU4arDUpCLgrl/h6VH/+JaYfbJALgS4k/tfiWDy07PYlPXDj7cq0WrfyF2KpJ90J6DfDDDIki3KjMiW5ck2/0nlnPRrZf2AiIZABAAStMse2TQI3rR8qXVt1SAnkwuoXEBRqy5nQQTTQKdj37kbRLcDCdiOuU8zRt2ratuPU4THFg5trhAaVYUuXYXvR1wKGKDpO2QOhW/OdK5Cab9ddgNLJqDkoflKs+X7gF5Wk14YrXuwOWpvlsDRXr22mQH8DOBnIYSEvElGCthWzRA85XRdquxxTLKUqiBbgkcigBdsguRqZEK10aBwAbODXAClJhXNE+dMICbyZVIfePjh4dY2A6S9uCIVQKOteZ2u0ynFet1aFbkngxd85zqQNUTmK/FpePTOTpUKiqIKvBqfBoPbT28lyBIK9bJ026UvRh5rLjq3/AkorpKh5/Z06/EO14mUjkLYHA4oO2ILw3QhoVN15USWGL7Zm4uNu+1tUo1Ebt8eJzFxsXuwIe7AygGpzUknhjZQBNNtrR4sT6QBL9jiUh0eWrJjSkYErczsLqc31pBUkQyDHJNU0oERSowe7KVRgzz6NTeIbQZIVRu2ofqBFiAZ/NobEJYMp5WTYVE+zoZYOKG08H1GHf+JiJfaWN12EZFFK/OLPlr1iafv7NXu8vrhi796ZmBhi0iuNsGRYrGsJH6SBmHpWN3NJQCQvpeNO6rjKcxgoZ/axdtevFqOUU8cQ5mpiQmPiCwhPtLNZ1bFHrrzsWO+50t4Dy8jGRk4Ly1h6cc+7X/pd5mC0EaKerLHU1wtXuaMuSBUM6SwHWCeg+1+n7DwOBLOlTR++zlJ0Gvww9v3xN41bRqprYk+rK0AyTxn/gvMsEvWOBqLNa46gProsTCwRtuJBA1TM2JiOs5qbSC2KSCp22KTrL3ldpV7r5X1BEb1h6wxXe2NN11CDPjsmQGQZK3LIMoS8kMDNOO3LHSvs/u/TrRWL9YzQ2+Fcu0N8NL2jjugSqLzB2tl/3tTAGwFUI5qO/u7zjj4RGm5slBU7VWvl0SMicwpg4MGf7YgIqvVDnT8l5aIOYfGF5cpr5tVTT8hRMWhp6haPWYytDAX6HXSimB/Wn7oX0OLWrXEwn95GffUsZj0XPOcvCLrCCLy5UIoHjpK8jHQt/fE+cYvnhZlaQv9+H+zU9cs6/vvbAAAAABJRU5ErkJggg==">
+    <div class="credit-text">
+      <p class="credit-lead">Developed by the <b>Data Science and Smart Analytics Research Center</b></p>
+      <p class="credit-tag">Your partner in providing smart solutions</p>
+    </div>
+  </div>
+</footer>
+<script>
+/* ============================================================
+   CLAUSE CORPUS — transcribed from RTU RCW Manual, March 2026
+   cite = section path per the contents page · pg = printed page
+   ============================================================ */
+var C = {};
+function clause(o){ C[o.id] = o; }
+
+/* ---------------- SECTION II — Mandate and identity ---------------- */
+
+clause({id:"mandate", cite:"II.A", pg:5, title:"University Mandate and Functions",
+body:`<p>The Rizal Technological University is a state university created on October 11, 1997 by virtue of Republic Act No. 8365. The University is tasked to provide highly professional, scientific, technological, and special instructions in the field of engineering and technology, education, sports, business and entrepreneurial technology, and the arts and sciences. It shall also promote research, extension and advance studies in its areas of specialization.</p>`});
+
+clause({id:"vision", cite:"II.B–C", pg:5, title:"Mission and Vision",
+body:`<p class="lead">Mission</p><p>To produce competent and socially responsible professionals through innovative instructions, high-impact research, and sustainable extension services responsive to the diverse needs of glocal communities.</p><p class="lead">Vision</p><p>A smart and transnational university.</p>`});
+
+clause({id:"goals", cite:"II.F", pg:6, title:"RTU Goals bearing on research",
+body:`<ul><li><b>SG4:</b> Ensured production of relevant and economically viable research and innovative outputs for community utilization.</li><li><b>SG5:</b> Ensured intellectual property protection, utilization, adoption, and commercialization of research, creative outputs, and developed technologies.</li><li><b>SG6:</b> Increased and sustained local and international partnerships for research collaborations and funding opportunities.</li><li><b>SG8:</b> Intensified transfer of technology and utilization of knowledge and skills.</li></ul><p class="lead">Fourteen strategic goals are listed in full at page 6.</p>`});
+
+/* ---------------- SECTION III — Agenda ---------------- */
+
+clause({id:"agenda-purpose", cite:"III.A", pg:7, title:"Scope and Purpose of Research and Creative Works",
+body:`<p>The primary purpose of research and creative works at Rizal Technological University (RTU) is to generate new knowledge, advance innovation, and produce research outputs and creative works that offer evidence-based solutions to educational, social, economic, cultural, and technological challenges. Research at RTU goes beyond the enhancement of educational programs by contributing to national development priorities, supporting the mandates of the Commission on Higher Education (CHED), and addressing the evolving needs of industry, government, and communities.</p><p>Guided by a global outlook, RTU's research and creative agenda is aligned with international frameworks, particularly the United Nations Sustainable Development Goals (UN SDGs), ensuring that research, innovation, and creative works support sustainable, ethical, culturally responsive, and globally relevant development.</p>`});
+
+clause({id:"agenda-frameworks", cite:"III.A–B", pg:7, title:"Frameworks the agenda is anchored on",
+body:`<p>In addition to the 17 SDGs, RTU's research and creative works agenda is likewise informed by key national and institutional frameworks. These include the Philippine Development Plan (PDP); RTU's vision of becoming a smart and transnational university; and its mission to develop competent and socially responsible professionals. The agenda is further anchored on the University's philosophy of nurturing the creative potentials of Filipinos, as embodied in <em>Pandayang Rizalia</em>, and is aligned with the RTU Strategic Plan, the DOST Harmonized National R&amp;D Agenda, the National Innovation Agenda and Strategy Document (NIASD 2032), and the CHED ACHIEVE Agenda.</p>`});
+
+clause({id:"agenda-seven", cite:"III.C", pg:9, title:"The seven RCW agenda areas, 2026–2030",
+body:`<ol><li>Sustainable, Smart, and Resilient Engineering</li><li>Digital Intelligence, Cybersecurity, and Smart Systems</li><li>Innovative, Ethical, and Sustainable Business for Global Competitiveness</li><li>Transformative Education, Lifelong Learning, and Inclusive Pedagogy</li><li>Science, Society, and Sustainability for Human and Environment</li><li>Sports, Wellness, and Human Performance for Nation Building</li><li>Sustainable, Human-centered, and Design-based Research</li></ol><p class="lead">Each area carries its own list of research and creative works thrusts at pp. 9–12.</p>`});
+
+clause({id:"agenda-science", cite:"III.C.5", pg:11, title:"Agenda 5 — Science, Society, and Sustainability, and its thrusts",
+body:`<p>This agenda integrates the natural and social sciences to promote holistic human and ecological well-being. Disciplines such as Psychology, Political Science, Statistics, Biology, Public Administration, and Astronomy are expected to play vital roles in advancing this agenda.</p><p class="lead">Thrusts</p><ul><li>Mental Health, Resilience, and Psychological Well-being</li><li>Governance, Democracy, and Public Policy for Nation-Building</li><li>Biological and Environmental Studies</li><li>Space Science, Astronomy, and Astrophysics</li><li>Statistical and Computational Research for Data-Driven Decisions</li><li>Media, Communication, and Information Literacy</li><li>Gender Equality, Human Rights, and Inclusive Societies</li><li>Environmental Sustainability, Biodiversity, and Climate Resilience</li><li>Culture, Heritage, and Creative Industries</li></ul>`});
+
+clause({id:"roadmap", cite:"III.D", pg:13, title:"Research Roadmap 2026–2030 — recurring annual targets",
+body:`<p>Each year of the roadmap carries the same core growth targets, with the supporting activities changing year on year:</p><ul><li>+20% increase in publications with emphasis on indexed outputs</li><li>+20% increase in research presentation engagements</li><li>5% increase in externally funded research projects</li><li>10% increase in active research programs (from 2027 onward)</li><li>5% increase in faculty participation in Research &amp; Creative Works activity</li><li>IP registration, invention disclosures and industry mapping rising 10% (2027), 15% (2028), 20% (2029), 25% (2030)</li></ul><p>2029 additionally targets application for Scopus or other international indexing of the institutional journals.</p>`});
+
+/* ---------------- SECTION IV — Organisation ---------------- */
+
+clause({id:"uriec", cite:"IV.A", pg:15, title:"University Research, Innovation, and Extension Council (URIEC)",
+body:`<p>The URIEC is composed of the Executive Vice President, the Vice Presidents, College Deans, Directors of Research &amp; Development, Extension and Community Services as the policy-making body of the URIEC, and the clearinghouse of ideas, specifically in the priority setting, implementation and evaluation of the research and extension program of the whole university.</p><p class="lead">Duties include</p><ul><li>Acts as an advisory body to the President on matters related to research and extension functions of the university;</li><li>Assists the President in the formulation of policies, plans and programs, guidelines and regulations;</li><li>Recommends and evaluates projects related to the research and extension programs;</li><li>Screens and evaluates the best graduate and undergraduate theses and dissertations a month before the mid-year and annual commencement exercises;</li><li>Identifies and provides potential solutions to issues related to research administration, compliance, and policies.</li></ul>`});
+
+clause({id:"vpries", cite:"IV.B", pg:15, title:"Vice President for Research, Innovation, and Extension Services",
+body:`<p>The Vice President for Research, Innovation, and Extension Services is responsible in recommending to the University President policies, programs, guidelines, and budgetary provisions pertaining to research, innovation, and extension. The VPRIES shall exercise immediate supervision over all university units and centers responsible for research, innovation, extension, and gender studies; act as Executive Member of the University Research, Innovation and Extension Council; supervise the implementation of the intellectual property management program; supervise and monitor the implementation of the RTU Intellectual Property Policy; and perform other tasks that the University President may assign from time to time.</p>`});
+
+clause({id:"rmo", cite:"IV.C", pg:16, title:"Research Management Office — mandate",
+body:`<p>The Research Management Office (RMO) shall serve as the University's central authority for the governance, coordination, development, implementation, monitoring, evaluation, dissemination, and visibility of research activities. It shall be responsible for strengthening the University's research culture, ensuring research integrity and quality, increasing research productivity, and enhancing the national and international impact of University's research outputs.</p><p>The RMO shall oversee faculty and student research projects, from agenda setting and proposal development to dissemination and utilization. The RMO shall be headed by a Director, assisted by a Deputy Director.</p>`,
+flag:"The 2026 reorganisation renamed the RDIO as the RMO (see p. 4), but later provisions in Section V still assign duties to the “Director of the RDIO”. Read those as the RMO Director unless the RMO advises otherwise."});
+
+clause({id:"rmo-structure", cite:"IV.C.1–9", pg:16, title:"Divisions and units under the RMO",
+body:`<p>The RMO shall have two divisions, namely, the (1) Research Division, and the (2) Publication Division.</p><ul><li><b>Research Division</b> — operational management of research projects, including development, implementation, monitoring, evaluation, compliance, dissemination, and utilization support. Its units are the <b>Research Services Unit</b> (proposal support, capability building, monitoring, records of projects and funding) and the <b>Research Visibility Unit</b> (dissemination, conferences and exhibits, stakeholder linkages, impact tracking).</li><li><b>Publication Division</b> — the scholarly and creative publication system, quality assurance, ethical publishing, editorial integrity and sustainability of in-house journals. Its units are the <b>Research In-house Publication Unit</b> and the <b>Creative Works Unit</b>.</li></ul>`});
+
+clause({id:"creative-unit", cite:"IV.C.9", pg:18, title:"Creative Works Unit",
+body:`<p>The Creative Works Unit shall support the documentation, publication, and dissemination of creative, interdisciplinary, and alternative research outputs, including artistic, design-based, and practice-led works. The Unit Head shall facilitate the development and publication of creative research outputs; promote interdisciplinary and innovative scholarly expressions; coordinate creative research showcases and publications; ensure proper documentation and archiving of creative works; and coordinate with the Copyrights Unit of the Intellectual Property Management Center (IPMC) to ensure that creative, artistic, and practice-based research outputs are properly identified, documented, and referred for copyright protection in accordance with University policies.</p>`});
+
+clause({id:"coordinators", cite:"IV.C.10", pg:18, title:"College and Institute Research Coordinators",
+body:`<p>Each College and Academic Institute shall have at least one (1) research coordinator who shall:</p><ol><li>Coordinate the research activities of the college under the supervision of the Dean;</li><li>Check the consistency and completeness of research proposals submitted by faculty members prior to submission to the Research Management Office;</li><li>Process and document the research proposals submitted by faculty members in the departments where they are assigned;</li><li>Monitor activities of the approved research in the college;</li><li>Collate and submit status reports of approved researches; and</li><li>Act as liaison between the college and the Research Management Office, vis-à-vis between the college and the University Research Council.</li></ol>`});
+
+clause({id:"st-manpower", cite:"IV.C.11", pg:19, title:"S&T scientific manpower — items, salary grades and annual output duties",
+body:`<p>The scientific manpower is promulgated as prescribed in Republic Act 8439 (Magna Carta for Scientists, Researchers, Engineers, and Other Science and Technology Personnel) and Republic Act 11312, anchored to DOST AO No. 009 s. 2020.</p>
+<table class="tbl"><caption>S&amp;T personnel adopted, with annual output duties</caption>
+<tr><th>Position</th><th>SG</th><th>Research outputs per year</th></tr>
+<tr><td>Science Research Specialist II</td><td class="num">16</td><td>Four (4) outputs; at least one for a Scopus conference presentation and at least one for Category A journal publication</td></tr>
+<tr><td>University Research Associate I</td><td class="num">12</td><td>Three (3) outputs; at least one for a Scopus conference presentation and at least one for Category A journal publication</td></tr>
+<tr><td>Project Assistant II</td><td class="num">10</td><td>Support role — research materials, administrative processing, status reporting, colloquia and conferences, file digitisation</td></tr>
+<tr><td>Science Research Assistant</td><td class="num">9</td><td>Support role — monitoring and evaluation of S&amp;T and non-S&amp;T projects, records and database maintenance</td></tr></table>
+<p>All render research services on a forty (40) hour work schedule and collaborate with regular RTU faculty members.</p>`});
+
+clause({id:"project-leader", cite:"IV.D", pg:20, title:"S&T project leaders — duties and entitlements",
+body:`<p>Per Board Resolution No. 1145 s. 2022, the S&amp;T project leader shall, within the scope of their projects:</p><ol><li>Complete at least two (2) research papers per year;</li><li>Submit at least one (1) research for publication;</li><li>Publish at least one (1) research every year;</li><li>Ensure skills and research training and development of the faculty researchers under the project;</li><li>Prepare research proposals for internal and/or external funding;</li><li>Receive petty cash allocation worth Twenty-thousand pesos (₱20,000) for research purposes under the project;</li><li>Receive provisionary deloading of three (3) units per semester (or carry 9 units teaching load) to focus on project planning, implementation, and evaluation.</li></ol>`});
+
+clause({id:"centers", cite:"IV.E", pg:21, title:"Establishment and types of Research Centers",
+body:`<p>All Research Centers shall be institutionally placed or legally recognized under the Office of the Vice President for Research, Innovation, and Extension Services (VPRIES). While Research Centers shall operate with a degree of academic and operational autonomy consistent with their mandates, they shall be functionally assisted and monitored by either the Research Management Office (RMO) or the Innovation, Technology Transfer, and Business Development Office (ITTBDO), depending on the nature, orientation, and outputs of the center.</p><p>There shall be two operational types of Research Centers in RTU — the (1) <b>Data-Driven Research Centers (DDRCs)</b>, monitored by the RMO, and the (2) <b>Innovation and Enterprise Research Centers (IERCs)</b>, monitored by the ITTBDO.</p>`});
+
+clause({id:"ddrc", cite:"IV.E.7", pg:21, title:"Data-Driven Research Centers — authorised outputs",
+body:`<p>DDRCs serve as discipline-based and thematic hubs for sustained, collaborative, and data-driven research. They shall be authorized to develop, produce, and deliver research outputs including, but not limited to:</p><ul><li>Peer-reviewed research papers published in institutional, national, and international academic journals;</li><li>Research monographs, books, book chapters, and technical reports;</li><li>Policy briefs, white papers, and evidence-based recommendations for government, industry, and community stakeholders;</li><li>Research datasets, databases, and analytical models generated from empirical studies;</li><li>Conference papers, presentations, posters, and scholarly exhibits;</li><li>Creative research outputs recognized under academic and scholarly standards, in coordination with the RMO Creative Works Unit;</li><li>Research capability-building outputs, such as research manuals, frameworks, methodologies, and training modules; and</li><li>Endorsed research outputs with innovation or commercialization potential, which shall be formally referred to the ITTBDO.</li></ul>`});
+
+clause({id:"ierc", cite:"IV.F", pg:22, title:"Innovation and Enterprise Research Centers — authorised outputs",
+body:`<p>IERCs serve as applied, translational, and enterprise-oriented research hubs focused on transforming research outputs into usable technologies, products, processes, services, and enterprise-ready solutions. Authorised outputs include applied and translational research studies; peer-reviewed and technical papers; patentable inventions, utility models and industrial designs; prototypes and pilot-tested technologies; licensable technologies; research-based products and services; startup-ready technologies and spin-off ventures developed in coordination with the Technology Business Incubator (TBI); technology validation, feasibility and commercialization studies; industry-commissioned research; and technology utilization, commercialization and impact reports.</p>`});
+
+clause({id:"center-chief", cite:"IV.F.11–23", pg:22, title:"Center Chief — duties and responsibilities",
+body:`<p>Each Research Center shall be headed by a Center Chief, who shall provide strategic, academic, and operational leadership; develop and implement a multi-year Research Center Plan and Annual Work and Financial Plan; ensure compliance with University policies, ethical standards, and applicable national and international regulations; coordinate with the VPRIES and the appropriate monitoring office — the RMO for DDRCs or the ITTBDO for IERCs; promote multidisciplinary and inter-college collaboration; generate and sustain research outputs, innovations, intellectual property and publications; identify opportunities for external funding and partnerships; ensure proper documentation and databanking; and submit periodic accomplishment, performance, and financial reports to the VPRIES through the appropriate supervising office.</p>`});
+</script>
+<script>
+/* ---------------- SECTION V — Implementing guidelines ---------------- */
+
+clause({id:"def-key", cite:"V.A", pg:24, title:"Operational definitions — the ones that carry consequences",
+body:`<ul><li><b>Reclassification</b> — is an advancement of a faculty position from one rank/sub-rank to another rank/sub-rank based on evaluation of the achievements and performance of faculty during a particular period of time using a standard set of criteria. (DBM JC No. 3 s. 2022)</li><li><b>Refereed Publication</b> — refers to proceedings, journals, monographs that were subjected to independent peer review. Conference presentations are generally not counted as publications unless the papers are published in refereed conference proceedings of the recognized professional society/organization.</li><li><b>Creative Work</b> — includes but is not limited to literature, artwork, music, dance, drama, productions, architecture, and games and apps.</li><li><b>Innovation</b> — a new method, idea, device, or product, which is replicable and applicable as a solution to a particular need.</li><li><b>Utility Model</b> — any technical solution to a problem in any field of human activity which is new and industrially applicable. It may or may not have an inventive step.</li></ul>`});
+
+clause({id:"def-units", cite:"V.A.17–21", pg:25, title:"Programme, project, study — the three levels distinguished",
+body:`<ul><li><b>Research Program</b> — a long-term and organized body of research consisting of a set of interrelated research projects anchored on a common thematic focus or institutional research agenda, intended to generate sustained, cumulative, and high-impact research outputs over multiple phases or funding cycles.</li><li><b>Research Project</b> — composed of two or more related research studies; a structured and time-bound research undertaking with clearly defined objectives, scope, methodology, work plan, and expected outputs.</li><li><b>Research Study</b> — a single, systematically designed scholarly investigation conducted to address a specific research problem or question, producing a distinct set of findings and conclusions.</li></ul>`});
+
+clause({id:"typology-type", cite:"V.B.1", pg:26, title:"Classification by type of research",
+body:`<ul><li><b>Basic Research</b> — primarily intended to generate new knowledge and theoretical understanding without immediate practical application.</li><li><b>Applied Research</b> — conducted to address specific, practical problems of industries, communities, government agencies, or other stakeholders. Includes action research, evaluation research, needs assessment studies and policy-oriented research.</li><li><b>Developmental Research</b> — focused on the improvement, modification, or creation of products, processes, systems, models, or frameworks. Usually requires a longer period of implementation, and may involve laboratory work, specialized equipment, technical expertise, and higher resource requirements to develop, test, and validate outputs.</li></ul>`});
+
+clause({id:"self-funded", cite:"V.B.4.3", pg:26, title:"Self-funded research and when it stops being self-funded",
+body:`<p>Self-funded Research — a research conducted without institutional or external financial support. Once a researcher receives any form of financial grant, subsidy, or research assistance from the University at any stage of the study, the research shall no longer be classified as self-funded and shall be reclassified as University-Funded Research.</p>`});
+
+clause({id:"typology-stage", cite:"V.B.5.2", pg:27, title:"Classification by stage of implementation",
+body:`<ul><li><b>Proposed</b> — a proposal that has been submitted for review and approval.</li><li><b>Ongoing</b> — a research currently under implementation.</li><li><b>Completed</b> — research that has finished data collection, analysis, and documentation.</li><li><b>Disseminated</b> — results have been formally shared with stakeholders or the academic community through presentations, publications, conferences, forums, policy briefs, or other approved dissemination platforms.</li><li><b>Utilized</b> — outputs have been adopted, applied, commercialized, or institutionalized by intended users.</li><li><b>Terminated</b> — a research project that has been formally discontinued prior to completion due to justified reasons such as non-compliance, ethical concerns, feasibility constraints, withdrawal of approval, or other circumstances recognized by the University.</li></ul>`});
+
+clause({id:"category-ab", cite:"V.B.5.4", pg:28, title:"Category A and Category B publications",
+body:`<p>The basis for journal quartile classification shall be determined using recognized indexing and ranking platforms, including Scopus (SCImago Journal Rank) and/or Clarivate Analytics.</p><p><b>Category A Publications</b> — research papers published in journals indexed in any of the following: Scopus; Web of Science (WoS / ISI / Clarivate Analytics); ASEAN Citation Index (ACI); CHED-Accredited Journals.</p><p><b>Category B Publications</b> — research papers published in journals not indexed in Web of Science, Scopus, ASEAN Citation Index, or not included in the CHED-Accredited Journals list.</p>`});
+
+clause({id:"table1", cite:"V.C · Table 1", pg:28, title:"Faculty rank-based minimum completed research per year",
+body:`<table class="tbl"><caption>Table 1. The Faculty Rank-based minimum number of Completed Research Paper per Year</caption>
+<tr><th>Faculty Rank</th><th>Research, Innovation and/or Creative Work weight</th><th>Required minimum completed research per year</th></tr>
+<tr><td>Instructor (I–III)</td><td class="num">10%</td><td class="num">1</td></tr>
+<tr><td>Assistant Professor (I–IV)</td><td class="num">20%</td><td class="num">1</td></tr>
+<tr><td>Associate Professor (I–V)</td><td class="num">30%</td><td class="num">2</td></tr>
+<tr><td>Professor (I–VI)</td><td class="num">40%</td><td class="num">2</td></tr>
+<tr><td>College/University Professor</td><td class="num">50%</td><td class="num">3</td></tr></table>
+<p>Research is a mandatory function of all faculty members. All faculty members, irrespective of rank, are required to undertake research as an individual or team activity, subject to the approval of their proposals. Completed research may include published studies, funded research projects, creative works, patents, utility models, or externally recognized innovation outputs, subject to university research guidelines. Co-authored works shall be credited proportionally, based on the percentage contribution declared and duly accomplished in the Co-Authorship Agreement Form.</p>`});
+
+clause({id:"units", cite:"V.D", pg:29, title:"Research credit units and the endorsement route",
+body:`<p>Basic and applied researches shall be given 3 credit units, while development research shall be given 6 credit units; the equivalent credit units are also equal to the number of credit units to an academic part-time load, depending on the nature of research engagement. The researchers shall seek endorsement from their (i) College Research Coordinators, and (ii) the College Dean; and the RDIO Director shall request approval from the URIEC, or upon approval of the University President for the issuance of Research Appointment.</p>`,
+flag:"This clause still names the RDIO Director. Since the 2026 reorganisation the office is the Research Management Office."});
+
+clause({id:"sixp", cite:"V.E.2", pg:29, title:"The DOST 6P's — expected forms of research output",
+body:`<ul><li><b>Publication</b> — contribution to the general body of knowledge through scientific publications.</li><li><b>Patent</b> — any tangible measure of innovative products like utility model, copyright, or IP patent granted.</li><li><b>Product</b> — commercial value of outputs such as products or inventions.</li><li><b>People services</b> — increase in the scientific workforce and training of research interns, or project continuation from a student thesis.</li><li><b>Places and Partnership</b> — establishment of facilities, research collaborations outside the institution, or official networks with MOA/MOU that enable increased outputs.</li><li><b>Policies</b> — the adoption of research-based policies institutionalized as institutional adoption, congressional laws, executive and administrative orders, or policy guidelines for government agencies, barangays, LGUs, organizations and educational institutions.</li></ul>`});
+
+clause({id:"load-timing", cite:"V.E.4–6", pg:29, title:"How research load is treated against official time",
+body:`<p>All research loads shall be treated as part-time loads and shall be computed differently based on the part-time rates for graduate and undergraduate research load part-time pay.</p><p>All research engagements require the indorsement of the college Deans to the R&amp;D Center research director, to be indorsed by the URIEC, then to the University President for the issuance of a Research Appointment.</p><p>All internally funded research loads shall be taken outside the schedule of the regular and part-time loads of the faculty members, while externally funded research loads shall be taken inside the official time as part of the deloading process required by the funding agencies.</p>`});
+
+clause({id:"retirement", cite:"V.E.7", pg:30, title:"Research grants at retirement or separation",
+body:`<p>Completed research of regular faculty that is published on or before the date of their retirement, separation, and the like shall be allowed to avail of the research grants; likewise, completed research that is published after the retirement, separation, and the like shall not be allowed or permitted to avail the grant, since the faculty researcher is no longer legally connected in the university.</p>`});
+
+clause({id:"table2", cite:"V.E.8 · Table 2", pg:30, title:"Pro-rating of research credit units among RTU researchers",
+body:`<p>Research is pro-rated based on credit units. The distribution of credit units for team research shall be the decision of the team. The credit units can be divided equally between or among the members; the principal investigator may allot pro-rated research credit distribution to other research members.</p>
+<table class="tbl"><caption>Table 2. Sample Representation of Pro-rated Grants among RTU Employees</caption>
+<tr><th>Researchers</th><th>Creditable research units</th><th>Pro-rated units for RTU researchers</th></tr>
+<tr><td>3 RTU researchers</td><td class="num">3</td><td class="num">1 unit each</td></tr>
+<tr><td>2 RTU researchers and 1 external research collaborator*</td><td class="num">3</td><td class="num">1.5 units each</td></tr>
+<tr><td>1 RTU researcher and 2 external research collaborators*</td><td class="num">3</td><td class="num">3 units</td></tr></table>
+<p class="lead">*Subject to the submission of the Co-Authorship Agreement.</p>`});
+
+clause({id:"limits", cite:"V.E.9", pg:30, title:"How many programmes or projects one faculty may hold",
+body:`<p>The allowable number of research programs/projects. For externally funded research (RA 11312), faculty members may be limited to handling up to two (2) research programs, or four (4) research projects at the same time. In meritorious cases, a faculty with exemplary research performance and research track may be allowed to handle more than two (2) research programs, and/or four (4) research projects at the same time.</p>`});
+
+clause({id:"parttimers", cite:"V.E.3,10–12", pg:29, title:"Part-time faculty, and what counts as graduate research",
+body:`<p>Part-timers, visiting professors, adjunct professors, visiting experts, or scientists are encouraged to contribute to the university research engagements in partnership with regular faculty members. Part-time faculty members are allowed to do research studies provided that they have an active teaching load for them to receive research part-time honoraria, and should reflect in their Official Teaching Load the list of researches they have in the university.</p><p>Research credit units are considered part-time loads at their corresponding part-time rate, over and above the usual academic part-time load. The prescribed credit units are fixed regardless of how long the study has been completed.</p><p>Graduate research will only be considered graduate research if all research team members are graduate faculty/professorial lecturers of the university or from other universities, or scientists/distinguished researchers/renowned researchers from research institutions.</p>`});
+
+clause({id:"table3", cite:"V.F · Table 3", pg:31, title:"How many RTU researchers per study",
+body:`<table class="tbl"><caption>Table 3. RTU Research Members for Every Research Study</caption>
+<tr><th>Research category</th><th>Internally funded</th><th>Externally funded</th></tr>
+<tr><td>Basic / Applied Research</td><td>Up to 6 researchers</td><td>No limit</td></tr>
+<tr><td>Developmental Research</td><td>Up to 10 researchers</td><td>No limit</td></tr></table>
+<p class="lead">*Subject to compliance with the policy on co-authorship.</p>
+<p>While there are prescribed numbers for RTU faculty members, there will be no limitations as to the number of collaborative research members outside the university. It is also reminded that more co-authorship will lessen the creditable research units per faculty.</p>`});
+
+clause({id:"desk-review", cite:"V.G.1.1", pg:31, title:"Desk Review (Director-led evaluation)",
+body:`<p>The Desk Review is an internal evaluation conducted by the Director of the Research, Development, and Innovation Office (RDIO) or its equivalent. This process aims to assess research proposal readiness for implementation; assess the readiness of completed research papers for further dissemination and/or utilization; provide technical feedback and guidance for improvement; ensure alignment with the University's research agenda; determine the need for further or secondary evaluation; and serve as the initial approval process for researchers who intend to advance their studies toward completion, utilization, publication, and dissemination.</p><p>Depending on the complexity, scope, or nature of the research, the Director may recommend an additional secondary evaluation by a peer reviewer or subject-matter expert.</p>`,
+flag:"Named as the RDIO Director. Read as the RMO Director following the 2026 reorganisation."});
+
+clause({id:"colloquium", cite:"V.G.1.2", pg:32, title:"Research Colloquium and the 85% threshold",
+body:`<p>The Research Colloquium shall serve as a formal internal evaluation process, primarily for research proposals seeking University working fund support. This process aims to assess proposal readiness and overall research quality; provide structured guidance and recommendations for improvement; and evaluate eligibility for working fund support.</p><p>The Research Colloquium may be conducted based on demand and may include invited subject-matter experts from external agencies or partner institutions, as deemed necessary.</p><p>A numeric evaluation system shall be applied during the Research Colloquium. <b>Research proposals must obtain a minimum rating of 85% based on the prescribed evaluation criteria to qualify for the release or granting of working fund support.</b></p>`});
+
+clause({id:"internal-eval", cite:"V.G.2", pg:32, title:"Internal Peer Evaluators — honoraria",
+body:`<p>Internal Peer Evaluators are qualified RTU faculty members designated to evaluate research proposals or outputs beyond their assigned teaching loads and official office or administrative functions. To promote fairness, consistency, and administrative efficiency, internal peer evaluators shall be compensated through a flat-rate honorarium, which is not based on academic rank, salary grade, or administrative position, but on the nature and scope of the evaluative work performed.</p>
+<table class="tbl"><caption>Honoraria for Internal Peer Evaluators</caption>
+<tr><th>Research type</th><th>Per completed evaluation</th></tr>
+<tr><td>Basic Research</td><td class="num">₱500.00</td></tr>
+<tr><td>Applied Research</td><td class="num">₱500.00</td></tr>
+<tr><td>Developmental Research</td><td class="num">₱1,000.00</td></tr></table>
+<p>Honoraria shall be granted only upon submission of the completed evaluation report and certification that the review was conducted outside declared office hours and teaching schedules. The Director shall not be entitled to evaluation honoraria, as the evaluation, monitoring, and quality assurance of research outputs are inherent functions of the position.</p>`});
+
+clause({id:"table4", cite:"V.G.3 · Table 4", pg:33, title:"External evaluators — classification and honoraria rates",
+body:`<p>Honoraria for External Evaluators shall follow nationally accepted standards, particularly those aligned with the DOST–NRCP basis, taking into account the evaluator's academic standing, professional role, and research credentials.</p>
+<table class="tbl"><caption>Table 4. External Evaluator Classification and Honoraria Rates</caption>
+<tr><th>Role</th><th>Qualification / criterion</th><th>Rate basis</th></tr>
+<tr><td>Chair</td><td>NAST National Scientist; DOST Career Scientist; NAST Academician; Balik Scientist; Full Professor / University Professor / Professor Emeritus; PH Department Secretary; Undersecretary; Regional Director; Renowned Researcher¹</td><td>Equivalent to Professor III updated graduate program rate</td></tr>
+<tr><td>Co-Chair</td><td>At least Associate Professor; Executive Director of RDIs; Chief/Division Chief of RDIs; Renowned Researcher²</td><td>Equivalent to Professor I updated graduate program rate</td></tr>
+<tr><td>Member</td><td>At least Assistant Professor; Renowned Researcher³ in the field</td><td>Equivalent to Associate Professor V updated graduate program rate</td></tr></table>
+<p class="lead">DOST–NRCP basis for renowned researchers</p>
+<ul><li>Renowned Researcher¹ — Google Scholar h-index of 6 and above</li><li>Renowned Researcher² — Google Scholar h-index of at least 5</li><li>Renowned Researcher³ — Google Scholar h-index of at least 4</li></ul>
+<p>All honoraria for External Evaluators shall be subject to the availability of funds and shall comply with University financial policies and Commission on Audit (COA) rules and regulations.</p>`});
+
+clause({id:"conferences", cite:"V.H", pg:33, title:"Four kinds of research conference",
+body:`<ol><li><b>In-House Research Conferences</b> — organized and implemented solely by the University. Venues for internal researchers, faculty, students and research fellows to present completed or ongoing studies. May also function as research colloquia, paper development workshops, or readiness assessments for external dissemination and publication. External experts may be invited as keynote speakers, reactors, or evaluators, subject to availability and funding.</li><li><b>University-Hosted Research Conferences with Partners</b> — the University serves as primary host and secretariat while partners provide technical, academic, or logistical support. Governed by a Memorandum of Understanding defining roles, responsibilities, intellectual property provisions, financial arrangements, branding, and recognition. Academic partnerships shall remain non-commercial unless otherwise approved by proper authorities.</li><li><b>Co-Hosted or Joint Research Conferences</b> — shared leadership, planning and implementation; hosting duties, costs and outputs jointly agreed and documented through a formal agreement. Representation in scientific committees, editorial boards and program committees shall be equitable and competency-based.</li><li><b>Participation in Externally Organized Research Conferences</b> — the University may participate as institutional partner, sponsor, or academic contributor, subject to institutional approval.</li></ol>`});
+
+clause({id:"ethics", cite:"V.I", pg:34, title:"Research Ethics Committee — when clearance is required",
+body:`<p>The research ethics committee is responsible in securing and observing the implementation of ethical standards in research. The university is committed to the principles of respect, beneficence, and justice.</p><p>All research of the university, such as the thesis/dissertation of the graduate programs and the research of the faculty members and researchers, shall undergo the screening process of the REC <b>prior to data gathering</b> (clearance to proceed), and <b>prior to final defense or research forum</b> (certificate of compliance). For further process, please see the REC manual.</p>`});
+
+clause({id:"timetable", cite:"V.J", pg:34, title:"Research timetable and extensions",
+body:`<p>All faculty research in the university is equivalent to research credits. The faculty may complete the research in one semester, or two semesters (one year), regardless of research credit units. The basis for the computation of research part-time is the approved research credit units and not the time the research has been completed.</p><p><b>Internally funded research</b> — research should be accomplished within a semester, up to two semesters (one year), or more than a year (for research phases). If the faculty were not able to complete the study within the prescribed time frame, they may request a 6-month extension subject to the approval of the URIEC.</p><p><b>Externally funded research</b> — the request for an extension is based on the prerogative of the funding agency or the monitoring agency. This is also subject to the endorsement of the university.</p>`});
+
+clause({id:"output-quota", cite:"V.K", pg:35, title:"Completion and publication thresholds before you may file again",
+body:`<p>The university is bound to the rules that faculty members are required to publish their research output, especially those who have received their research part-time. To limit the exercise of faculty members to submitting numerous research proposals without completing them, and receiving numerous researches part-time without publishing them, the following shall be observed:</p><p><b>A.</b> Faculty members should have at least 50% completed research based on the total number of their research proposals before they can have another research proposal. Faculty members will not be allowed to submit more than four (4) research proposals if their research profile has less than 50% completed research.</p><p><b>B.</b> Faculty members should have at least 30% published research based on the total number of completed research before they can claim another set of research part-time.</p>`});
+
+clause({id:"table5", cite:"V.L.1 · Table 5", pg:35, title:"Research part-time pay by authorship",
+body:`<p>Research part-time pay is granted only to qualified RTU faculty members. In collaborative and multi-institutional research, compensation is equitably distributed according to the approved percentage of contribution and corresponding salary grades. Student-led research is not covered under research part-time pay, as it is primarily conducted in fulfillment of academic requirements.</p>
+<table class="tbl"><caption>Table 5. Classification by Authorship and Corresponding Part-time Pay</caption>
+<tr><th>Research classification</th><th>Research part-time pay</th></tr>
+<tr><td>1. Single-Author Faculty Research</td><td>One hundred percent (100%) of the approved research part-time pay, based on the author's salary grade</td></tr>
+<tr><td>2. Co-Authored Faculty Research</td><td>Pro-rated based on the approved percentage of contribution and the authors' respective salary grades</td></tr>
+<tr><td>3. Multi-Institutional Research</td><td>Applicable only to RTU employees; pro-rated based on approved percentage of contribution and salary grade</td></tr>
+<tr><td>4. Student Research</td><td>Not entitled to research part-time pay</td></tr>
+<tr><td>5. Faculty-Student Collaborative Research</td><td>Applicable only to RTU faculty members; pro-rated based on approved percentage of contribution and salary grade</td></tr></table>`});
+
+clause({id:"parttime-conditions", cite:"V.L.1.1–1.4", pg:35, title:"Conditions for release of research part-time pay",
+body:`<ol><li>Research part-time pay shall be granted only to completed research that has been formally submitted to any category of reputable research journals, including RTU in-house peer-reviewed publications.</li><li>As a condition for the release of research part-time pay, the faculty researcher shall submit proof of initial manuscript submission, such as an acknowledgment receipt, submission confirmation email, or equivalent documentation issued by the journal or publishing body.</li><li>Research outputs that have not reached the submission stage, or are intended solely for internal reporting without peer-review or publication submission, shall not be eligible for research part-time pay.</li><li>Research that is terminated, withdrawn, or discontinued prior to completion and submission shall not be entitled to research part-time pay.</li></ol>`});
+
+clause({id:"table6", cite:"V.L.2 · Table 6", pg:36, title:"Working fund ceilings by research type",
+body:`<table class="tbl"><caption>Table 6. Classification by Research Type and Corresponding Working Fund</caption>
+<tr><th>Research type</th><th>Working fund coverage</th></tr>
+<tr><td>1. Basic Research</td><td>Covered, with a maximum of ₱50,000</td></tr>
+<tr><td>2. Applied Research</td><td>Covered, with a maximum of ₱50,000</td></tr>
+<tr><td>3. Developmental Research</td><td>Covered, with a maximum of ₱300,000 per phase*</td></tr></table>
+<p>Requests for additional funding beyond the prescribed maximum may be considered, provided that such requests are fully justified and supported by detailed work plans and resource requirements, and are subject to institutional evaluation and fund availability.</p>`});
+
+clause({id:"workingfund-terms", cite:"V.L.2.2–4", pg:36, title:"Working fund contracts, and what to do instead of terminating",
+body:`<p>Research projects granted working funds shall be covered by a provisional working fund contract issued by the University, which outlines the approved budget, scope of work, timelines, and expected deliverables.</p><p>Research projects that have received working fund support shall not be subject to voluntary termination upon the request of the researcher, except under meritorious circumstances recognized and approved by the University. In lieu of termination, researchers may formally request any of the following, subject to evaluation and approval:</p><ul><li>Realignment of research outputs, including modification of deliverables while retaining the original research objectives;</li><li>Adjustment of research scope or methodology to address feasibility, resource, or implementation constraints;</li><li>Revision of timelines or milestones, including phased or staggered completion of outputs;</li><li>Reprogramming of approved budget items, provided that such changes remain within allowable expense categories and approved funding limits;</li><li>Conversion of outputs, such as shifting from product development to pilot testing, policy recommendations, creative prototypes, or technical documentation.</li></ul>`});
+
+clause({id:"table7", cite:"V.L.3 · Table 7", pg:37, title:"Publication grant coverage by authorship",
+body:`<table class="tbl"><caption>Table 7. Classification by Authorship and Corresponding Publication Grant</caption>
+<tr><th>Research classification</th><th>Publication grant</th></tr>
+<tr><td>1. Single-Author Faculty Research</td><td>Covered</td></tr>
+<tr><td>2. Co-Authored Faculty Research</td><td>Covered</td></tr>
+<tr><td>3. Multi-Institutional Research</td><td>Covered, subject to an approved Memorandum of Agreement</td></tr>
+<tr><td>4. Student Research</td><td>Covered for undergraduate students through Office of Student Affairs programs</td></tr>
+<tr><td>5. Faculty-Student Collaborative Research</td><td>Covered</td></tr></table>
+<p class="lead">*Publication grant coverage may be extended either before or after publication. For pre-publication coverage, faculty members must submit a billing statement, certification of the publisher's eligibility, and a sworn statement of accountability / provisional contract. For post-publication coverage, reimbursement shall follow the procedures prescribed by the Accounting Office.</p>`});
+
+clause({id:"pubgrant-terms", cite:"V.L.3", pg:37, title:"Publication grant — release, predatory-outlet screening, and default",
+body:`<p>Publication Grant is different from publication incentives. Citation, publication, and any form of research-performance incentives shall be set by the Program on Awards and Incentives for Service Excellence (PRAISE) Committee.</p><ul><li>Publication grants may be released either through reimbursement or advance funding, subject to institutional approval and availability of funds.</li><li>Requests for advance release shall be supported by proof of acceptance, conditional acceptance, or official communication from the publisher indicating required publication or processing fees.</li><li>Prior to the release of any publication grant, whether advance or reimbursement, the legitimacy and credibility of the target publication outlet shall be evaluated by the University, including verification of peer-review processes, indexing status, publisher reputation, and compliance with ethical publishing standards. <b>Journals or platforms identified as predatory or non-compliant shall not be eligible for funding support.</b></li><li>Research projects granted publication support shall be covered by a provisional publication grant contract, specifying the approved amount, purpose of the grant, publication outlet, expected outputs, and reporting requirements.</li><li>Failure to complete publication or to comply with the terms and conditions stated in the provisional contract may result in the return of advanced funds and the imposition of appropriate administrative actions, subject to due process.</li></ul>`});
+
+clause({id:"table8", cite:"V.L.4 · Table 8", pg:38, title:"Presentation grant amounts and frequency caps",
+body:`<table class="tbl"><caption>Table 8. Presentation Grant Amount based on Location</caption>
+<tr><th>Mode of presentation</th><th>Maximum grant amount</th></tr>
+<tr><td>On-site Local Conference</td><td class="num">Maximum of ₱100,000</td></tr>
+<tr><td>On-site International Conference (ASEAN)</td><td class="num">Maximum of ₱150,000</td></tr>
+<tr><td>On-site International Conference (Beyond ASEAN)</td><td class="num">Maximum of ₱300,000</td></tr>
+<tr><td>Virtual Conference</td><td class="num">Provided</td></tr></table>
+<p>Instructors and Assistant Professors are allowed to present research outputs on-site once per calendar year. Associate Professors, Professors, and University Professors may present up to two (2) times per year in local or ASEAN conferences, but are limited to one (1) on-site presentation per year for conferences held beyond ASEAN.</p>
+<p>Presentation grants cover registration fees, travel-related expenses, and relevant allowances, subject to existing accounting standards. All covered expenses must be reasonable, necessary, and properly documented in accordance with prescribed financial and liquidation procedures. Approval is still subject to the availability of funds and resources.</p>`,
+flag:"The amount cell for Virtual Conference sits low in the scan and reads only as “Provided”. Confirm the exact wording against the printed page before quoting it in a request."});
+
+clause({id:"presentation-conditions", cite:"V.L.4.1–6", pg:38, title:"Conditions attached to presentation grants",
+body:`<ol><li>Only international research presentations with clear pathways toward Category A publications shall be permitted.</li><li>Faculty members granted approval for international presentations are required to generate institutional value-adding outcomes for the University. These may include (a) submission of at least three (3) verified leads or profiles of potential international partners — universities, research centers, industry, or funding bodies — to the International Affairs Office and the concerned college, department, or office; and (b) a proposal for potential academic or research collaborations, such as joint research projects, co-authored publications, faculty or student exchanges, or capacity-building activities.</li><li>For research presentations with potential intellectual property (IP) implications, faculty members shall be allowed to present their work only after the patentable or protectable components have been formally filed with the appropriate intellectual property office. Failure to secure prior IP filing shall disqualify the research from international presentation.</li><li>The university shall adopt a <b>virtual-first approach</b> when online or hybrid options for international conferences are available. In-person attendance may be approved only when physical presence is demonstrably necessary to achieve the objectives of the research presentation — such as required on-site delivery, formal representation, or engagement that cannot be effectively accomplished through virtual platforms — and shall be supported by a clear justification explaining the added value of physical participation.</li><li>For published papers seeking wider cascading through presentation, priority shall be given to those published in Category A journals, provided that the paper has not been previously presented in any academic or professional platform and that the conference is discipline-specific.</li><li>Researchers may formally request additional funding subject to adequate justification, availability of funds, and an evaluation of the value-adding activities to be undertaken.</li></ol>`});
+
+clause({id:"grants-general", cite:"V.L.5–6", pg:39, title:"General notes on research grants, and the grant/incentive distinction",
+body:`<p>Research grants are intended to support the conduct, completion, dissemination, and utilization of research and creative works by covering legitimate and necessary research-related expenses. These grants are distinct from research incentives, which are performance-based rewards granted after the attainment of specific outputs or achievements. Research incentives are governed separately under the Program on Awards and Incentives for Service Excellence (PRAISE) Committee system.</p><p>All research funding opportunities are subject to the availability of budgetary allocations and financial resources, and shall comply with the existing accounting standards, COA rules and regulations.</p><p>All research proposals and requests for funding shall undergo an evaluation process by the RDIO. <b>A Certificate of Evaluation issued by the RDIO shall be required as a supporting document for every funding application.</b></p><p>Grants for International Research Presentations is subject to the Resolution of URIEC, recommendation of the International Affairs and Linkages Office (IALO), approval of the University President and the University Board.</p>`,
+flag:"Names the RDIO. Read as the Research Management Office following the 2026 reorganisation."});
+
+clause({id:"authorship", cite:"V.M.1", pg:39, title:"Authorship — who qualifies as an author",
+body:`<p>Authorship practices should be evaluated based on the accuracy with which they reflect genuine contributions to the final output. Authorship is vital for the prestige, academic advancement, and grant funding of the individuals involved, as well as the strength and reputation of this institution.</p><p>Each author must have made a substantial, direct, intellectual contribution to the research work. <b>A guest or honorary authorship is not acceptable.</b> Those who made supplemental contributions should be acknowledged, but those who have contributed to the conceptualization, design, analysis, and/or interpretation of data should be considered an author.</p>`});
+
+clause({id:"student-coauthor", cite:"V.M.3–4", pg:40, title:"Faculty-led and student-led co-authorship",
+body:`<p><b>Faculty-led co-authorship</b> refers to research outputs where a faculty member serves as the principal investigator and primary author, providing substantial input in the conceptualization, research design, implementation, analysis, and manuscript preparation, with students or external collaborators contributing in defined supporting roles.</p><p><b>Student-led co-authorship</b> refers to research outputs primarily conceptualized, conducted, and written by students as part of their academic requirements, including undergraduate research, graduate theses, capstone projects, and dissertations that are subsequently refined and developed into publishable research articles. In such cases, a formal co-authorship agreement shall be required to clearly indicate the percentage of contribution of each author. <b>Students shall hold the majority share of contribution, while faculty co-authors shall bear only a minimal percentage of contribution consistent with their role as advisers or mentors. The total contribution assigned to faculty co-author(s) shall not exceed the combined contribution of the student author(s), and shall not be designated as the first author.</b></p>`});
+
+clause({id:"first-author", cite:"V.M.5", pg:40, title:"First authorship",
+body:`<p>The first author should be the individual who contributed the most to the work (or the principal investigator/lead author), including manuscript writing. The order of writers should be established by their respective contributions to the manuscript.</p><p>For student thesis/dissertations, and/or other research works, the student should be the first author followed by the adviser(s)/mentor(s). If and only if, the research engagement is not a research project of the faculty member.</p>`});
+
+clause({id:"rup", cite:"V.N.1", pg:41, title:"Research Utilization Program — objectives",
+body:`<ol><li>To institutionalize a systematic process for research translation and utilization.</li><li>To encourage faculty and student researchers to pursue research that addresses stakeholder needs.</li><li>To promote partnerships with industry, community, and government for research adoption.</li><li>To track and document the utilization and impact of RTU-generated research.</li><li>To contribute to the university's role as a "Research-Responsive University for Development and Innovation."</li></ol>`});
+
+clause({id:"translation", cite:"V.N.2–4", pg:41, title:"Translation, utilization, and the line between them",
+body:`<p><b>Research Translation</b> is the process of converting research findings into accessible, usable, and practical forms that can be understood and applied by target users or stakeholders. This process often includes packaging academic results into policy briefs, prototype designs, instructional materials, training modules, or intervention frameworks.</p><p><b>Research Utilization</b> refers to the systematic process of applying research findings to real-world settings in order to inform decision-making, improve practices, develop policies, or generate innovations that benefit society.</p><p>Research translation becomes research utilization when the translated research outputs are delivered to and actually applied by the intended users or stakeholders to produce real-world impact. In other words, translation is about readying knowledge for use and ensuring it reaches the right audience, whereas utilization is about using that knowledge to create tangible impact.</p>`});
+
+clause({id:"table9", cite:"V.N · Table 9", pg:43, title:"Eleven types of research utilization",
+body:`<table class="tbl"><caption>Table 9. Types of Research Utilization</caption>
+<tr><th>Type</th><th>Description</th><th>Example</th></tr>
+<tr><td>Conceptual</td><td>Research influences knowledge or understanding.</td><td>A study changes how teachers think about inclusive education.</td></tr>
+<tr><td>Instrumental</td><td>Research directly applied to solve a problem or make a decision.</td><td>Policy office adopts RTU study for new training program.</td></tr>
+<tr><td>Process</td><td>The process of doing research contributes to learning or development.</td><td>Students learn ethics and project management in thesis work.</td></tr>
+<tr><td>Strategic</td><td>Research supports broader institutional or policy strategies.</td><td>RTU uses published studies for accreditation and reputation.</td></tr>
+<tr><td>Operational</td><td>Research used to improve internal systems and practices.</td><td>Faculty survey informs academic workload redesign.</td></tr>
+<tr><td>Policy</td><td>Research informs development, revision, or evaluation of policies.</td><td>City government uses RTU's assessment to draft new ordinances.</td></tr>
+<tr><td>Educational / Instructional</td><td>Research integrated into teaching and curriculum.</td><td>Using local research as case studies in classes.</td></tr>
+<tr><td>Extension / Community</td><td>Applying research for social development or outreach.</td><td>Designing livelihood training from an RTU study.</td></tr>
+<tr><td>Technological</td><td>Using research for innovation or product development.</td><td>Engineering research produces a renewable energy prototype.</td></tr>
+<tr><td>Commercial</td><td>Transforming research into products or intellectual property.</td><td>Licensing a patented RTU-developed device.</td></tr>
+<tr><td>Scholarly</td><td>Using research as foundation for further studies.</td><td>Citing RTU studies in new journal publications.</td></tr></table>`});
+
+clause({id:"table10", cite:"V.N · Table 10", pg:43, title:"Stakeholder terminology for utilization records",
+body:`<table class="tbl"><caption>Table 10. Stakeholder Classification and Terminologies on Research Utilization</caption>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>User / Adopter</td><td>General term for any entity applying or benefiting from research.</td></tr>
+<tr><td>Utilizing Agency / Institution</td><td>Government, academe, or R&amp;D body implementing the findings.</td></tr>
+<tr><td>Beneficiary Organization</td><td>Group that benefits from the research outputs.</td></tr>
+<tr><td>Partner Agency / Collaborating Organization</td><td>Co-implementer or co-developer of research use.</td></tr>
+<tr><td>Adopting Institution</td><td>Organization formally adopting the findings or model.</td></tr>
+<tr><td>Implementing Partner</td><td>Executes project based on research recommendations.</td></tr></table>`});
+
+clause({id:"rms", cite:"V.O", pg:43, title:"Research Management System — what it is and what it does",
+body:`<p>The Research Management System (RMS) is an institutional digital platform established to support, document, monitor, and continuously improve the University's research, development, and innovation processes. The RMS serves as the official repository and workflow system for research proposals, ongoing projects, outputs, utilization, and performance indicators. It is organized, administered, and maintained by the RDIO in close collaboration with the Management Information System Office (MISO).</p><p class="lead">Core functions</p><ul><li><b>Research submission and documentation</b> — centralized submission of proposals, protocols, manuscripts, and terminal reports using standardized forms aligned with CHED, COPC, and internal quality standards, with version control and document traceability.</li><li><b>Review, evaluation, and approval workflow</b> — role-based, multi-level review involving colleges, recognized research centers, ethics review bodies, and approving authorities, with automated routing, status tracking, and recorded decisions.</li><li><b>Monitoring, compliance, and quality assurance</b> — real-time monitoring of timelines, milestones, and deliverables, and tracking of compliance with approved proposals, funding conditions, and ethical standards.</li><li><b>Reporting, analytics, and institutional records</b> — automated research statistics, accomplishment reports, and faculty research profiles, consolidated for CHED submissions, COPC evaluation, accreditation, and management review.</li></ul>`,
+flag:"Names the RDIO as administrator. Read as the Research Management Office following the 2026 reorganisation."});
+
+clause({id:"rms-roles", cite:"V.O.6", pg:44, title:"Who does what in the RMS",
+body:`<ul><li><b>RDIO / RMO</b> — policy owner and primary administrator; ensures alignment with CHED, COPC and ISO standards; validates research records and outputs for official institutional use.</li><li><b>MISO</b> — technical development, maintenance, and security; system reliability, access control, data protection, and integration with other University systems.</li><li><b>Recognized Research Centers</b> — review, endorse, and monitor research projects aligned with their thematic mandates; validate outputs and utilization reports; provide documented evidence of research productivity and impact.</li><li><b>Colleges and faculty members</b> — colleges are the primary implementing units; faculty submit proposals, progress reports and final outputs through the RMS, ensure compliance with approved methodologies, timelines and ethical standards, and document publications, presentations, utilization and citations.</li><li><b>Administration and Finance Group</b> — records and validates incentives, grants, honoraria, awards, and administrative or logistical assistance, ensuring financial and administrative research records are documented, traceable, and reportable.</li></ul>`});
+
+clause({id:"ai-principles", cite:"V.P.1", pg:45, title:"AI use — general principles",
+body:`<p><b>Critical and Cautious Use.</b> Authors may use AI tools and technologies only with critical judgment and due caution. AI-generated outputs may be inaccurate, biased, misleading, or unreliable. Authors must not rely solely on AI-generated content and shall treat such outputs as potentially incorrect until they are thoroughly verified through cross-checking, fact-checking, and scholarly validation.</p><p><b>Data Privacy, Security, and Intellectual Property.</b> Authors shall not upload, disclose, or input confidential, sensitive, proprietary, or personally identifiable information, including unpublished scientific or creative works, into AI platforms. Any information provided to AI systems may be retained, reused, or reproduced in ways that raise intellectual property, authorship, and plagiarism concerns. Authors bear full responsibility for the use of AI tools and any resulting consequences.</p><p><b>Ethical foundations.</b> Autonomy — respecting human agency and ensuring decisions remain under human control. Justice — promoting fairness, equity, and inclusivity. Nonmaleficence — avoiding harm and preventing the generation or facilitation of illegal, unethical, or harmful actions. Beneficence — supporting human well-being, welfare, and the advancement of knowledge.</p>`});
+
+clause({id:"ai-disclosure", cite:"V.P.2", pg:46, title:"AI disclosure — the required declaration",
+body:`<p>Authors must disclose their use or non-use of generative AI and AI-assisted technologies by completing the <b>AI Checklist Form</b> issued by the Research Publication Center. In addition, authors shall include a section immediately preceding the References entitled <b>"Declaration of AI Generative and Assistive Tools Used in the Study."</b> The declaration shall follow one of the formats below:</p><p class="lead">For the use of one AI tool</p><p>During the preparation of this work, the author(s) used [NAME OF TOOL/SERVICE] for [STATE PURPOSE]. After using this tool/service, the author(s) reviewed and edited the content as needed and take full responsibility for the publication's content.</p><p class="lead">For the use of two or more AI tools</p><p>The author(s) declare that Generative AI tools were used in the preparation of the submitted work. The author(s) reviewed and edited the content as needed and take full responsibility for the publication's content.</p><p class="lead">For non-use of AI tools</p><p>The author(s) declare that Generative AI tools were not used in the production of the submitted work.</p>`});
+
+clause({id:"ai-permitted", cite:"V.P.3", pg:46, title:"AI — permissible uses",
+body:`<p>AI tools and technologies may be used strictly as assistive mechanisms for the following purposes:</p><ul><li>Checking spelling, grammar, punctuation, and writing style</li><li>Drafting outlines, planning research structure, brainstorming, and refining ideas</li><li>Collecting and preliminarily processing information related to the research topic</li><li>Analyzing and processing large datasets, including pattern recognition and correlation analysis, particularly in AI-related research such as machine learning</li><li>Verification and revision of scientific data</li><li>Automated hypothesis generation based on data analysis</li><li>Testing hypotheses and iterating research processes</li><li>Searching for and extracting specific data from large databases to accelerate information retrieval</li><li>Organizing, comparing, and synthesizing accumulated research results</li><li>Generating graphs, diagrams, and visual representations of data</li><li>Formatting manuscripts in accordance with the requirements of the in-house publication</li><li>Converting voice-based data into text through natural language processing</li></ul><p>For discipline-specific research areas, additional permissible uses of AI may be defined and issued separately by the respective colleges and institutes.</p>`});
+
+clause({id:"ai-prohibited", cite:"V.P.4", pg:47, title:"AI — prohibited uses",
+body:`<p>AI tools and technologies must not be used for the following purposes:</p><ul><li>Translating scientific texts in foreign languages without independent verification</li><li>Processing data in rapidly evolving scientific fields where AI databases may contain outdated or obsolete information</li><li>Research involving the protection of confidential, sensitive, or restricted information</li><li>Critical interpretation or reconsideration of research data in ways that may distort or misrepresent findings</li><li>Writing substantive parts of scholarly work related to the presentation of original research content, formulation of conclusions, justification of theoretical or experimental results, or reporting of new quantitative and qualitative findings, as AI-generated text lacks the specificity required to reflect the author's original work</li><li>Using quotations generated by AI without independently verifying their authenticity and source credibility</li><li>Generating reference lists or bibliographies, as AI systems may produce fictitious or inaccurate authors, titles, and publication details</li><li>Producing outputs that cause harm, disseminate dangerous information, discriminate against individuals or groups, or exhibit cultural insensitivity</li></ul>`});
+
+clause({id:"cw-scope", cite:"V.Q", pg:47, title:"Creative works in the University",
+body:`<p>Creative works form an essential component of RTU's commitment to holistic education, innovation, cultural development, and public service. While the University currently does not offer degree programs that specialize in creative disciplines such as Fine Arts, Creative Writing, Theater, Music, Dance, and Mass Communication, RTU continues to actively foster creativity through both academic and extracurricular programs.</p><p>Each college, department, or academic program may identify creative outputs that are aligned with their respective disciplines. Such identification shall recognize discipline-specific standards of creativity and practice, provided that the outputs demonstrate originality, creative merit, and relevance to instruction, research, extension, innovation, or community engagement. The classifications listed at pp. 48–49 are illustrative and not exhaustive.</p>`});
+
+clause({id:"cw-ip", cite:"V.Q.4", pg:49, title:"Creative works — intellectual property and ownership",
+body:`<p>Creative works produced within RTU shall be governed by existing University intellectual property policies and applicable national laws. <b>As a general principle, creative works produced in the course of official duties or with substantial use of University resources shall be subject to shared ownership between RTU and the creator</b>, unless otherwise stipulated by policy or agreement. Creative works produced independently with minimal use of University resources shall remain the property of the creator, with RTU retaining non-exclusive rights for academic, institutional, and promotional use.</p>`});
+
+clause({id:"cw-funding", cite:"V.Q.5–6", pg:49, title:"Creative works — funding, dissemination and utilization",
+body:`<p>RTU may provide funding and institutional support for creative works, subject to availability of funds and compliance with government accounting and auditing rules. <b>Grants and financial assistance for creative works may follow the existing support structure for research activities on working fund support, publication support, and presentation (exhibition or performance).</b></p><p>Dissemination may take place through exhibitions, performances, screenings, publications, University platforms, partner institutions, community venues, and industry channels. Utilization may include integration into instruction and training, community extension and cultural programs, institutional promotion, knowledge sharing, industry collaboration, and creative enterprise development.</p>`});
+
+clause({id:"cw-authorship", cite:"V.Q.2–3", pg:49, title:"Creative works — eligible creators, authorship and credit",
+body:`<p>Creative works may be produced by RTU faculty members and staff whose outputs are aligned with official University functions, and students. Student creative works shall be produced under appropriate faculty supervision, endorsement, or as part of academic or co-curricular requirements. Collaborative works involving external partners or institutions are likewise recognized, subject to applicable agreements and University policies.</p><p>Authorship and credit for creative works shall be based on actual and substantial creative contribution. All contributors must be properly acknowledged in accordance with ethical, academic, and professional standards. For collaborative creative works, the roles and responsibilities of each contributor shall be clearly defined and documented. Creative works developed with external collaborators shall be governed by written agreements specifying authorship, credit, ownership, and usage rights.</p>`});
+
+clause({id:"copyright", cite:"Colophon", pg:51, title:"Board approval and reproduction of the manual",
+body:`<p>© 2026 Rizal Technological University (RTU), Research, Development, and Innovation Office (RDIO), Mandaluyong and Pasig City, Philippines. All rights reserved. No part of this manual may be reproduced, stored, or transmitted in any form or by any means without prior written permission from Rizal Technological University, except for brief quotations for educational or research purposes with proper acknowledgment.</p><p>Board Approved. Adopted through Board Resolution No. 1647, Series of 2025, dated December 18, 2025.</p>`});
+</script>
+<script>
+/* ============================================================
+   TOPICS — question intents mapped onto clauses
+   ============================================================ */
+var T = [];
+function topic(o){ T.push(o); }
+
+topic({id:"t-quota", title:"How many researches must I complete each year?",
+kw:"how many research required per year quota minimum completed rank instructor assistant associate professor college university weight percentage kra mandatory obligation output requirement",
+answer:"One a year for Instructors and Assistant Professors, two for Associate Professors and Professors, three for College or University Professors.",
+why:`<p>The requirement rises with rank because the weight given to research in your performance evaluation rises with rank — from 10% at Instructor to 50% at College/University Professor. The weights come from DBM–CHED Joint Circular No. 3, s. 2022 on the reclassification of faculty positions in SUCs.</p><p>What counts as a completed research is broader than a journal article: published studies, funded research projects, creative works, patents, utility models, or externally recognised innovation outputs all qualify. If you co-authored, you are credited proportionally according to the percentage declared in the Co-Authorship Agreement Form — so three papers at one-third share each is not three completed researches.</p>`,
+clauses:["table1","def-key"], related:["t-coauthor-units","t-parttime","t-proposal-limit"]});
+
+topic({id:"t-workingfund", title:"How much working fund can I get?",
+kw:"working fund amount maximum ceiling budget money how much basic applied developmental research support funding allocation php peso operational",
+answer:"Up to ₱50,000 for basic or applied research, and up to ₱300,000 per phase for developmental research.",
+why:`<p>Developmental research carries the higher ceiling because it is implementation-oriented — laboratory work, equipment, prototyping and validation. Note that its ceiling is stated <em>per phase</em>, so a multi-phase project is not capped at a single ₱300,000.</p><p>You can ask for more than the ceiling, but the request has to be justified with a detailed work plan and resource requirements, and it is still subject to evaluation and fund availability. Getting the money at all runs through the Research Colloquium, where a proposal needs at least 85% on the evaluation criteria to qualify.</p>`,
+clauses:["table6","colloquium","workingfund-terms"], related:["t-colloquium","t-terminate","t-grants-vs-incentives"]});
+
+topic({id:"t-presentation", title:"How much is the presentation grant, and how often can I present?",
+kw:"presentation grant conference travel amount how much local asean international beyond virtual online frequency times per year present abroad registration",
+answer:"₱100,000 for a local on-site conference, ₱150,000 within ASEAN, ₱300,000 beyond ASEAN. Instructors and Assistant Professors may present on-site once a year; Associate Professor and above may present twice in local or ASEAN conferences but only once a year beyond ASEAN.",
+why:`<p>The grant covers registration, travel-related expenses and relevant allowances, subject to the usual accounting and liquidation rules, and always subject to fund availability.</p><p>Four conditions catch people out. International presentations are only permitted where there is a clear pathway to a Category A publication. If your paper has patentable components, you must file with the IP office <em>before</em> you present — no filing, no international presentation. The University applies a virtual-first rule, so if an online or hybrid option exists you need to justify why physical presence is necessary. And you owe the University something back: at least three verified leads on potential international partners, plus a collaboration proposal.</p>`,
+clauses:["table8","presentation-conditions","grants-general"], related:["t-category-a","t-ip-before-presenting","t-grants-vs-incentives"]});
+
+topic({id:"t-publication-grant", title:"Will the University pay my article processing charge?",
+kw:"publication grant apc article processing charge fee pay journal cover reimbursement advance predatory single author co-authored multi-institutional student billing sworn statement",
+answer:"Yes — publication grants cover single-author, co-authored, faculty–student and multi-institutional research, the last subject to an approved MOA. Undergraduate student research is covered through Office of Student Affairs programmes.",
+why:`<p>Money can come either as reimbursement after the fact or as an advance. For an advance you need proof of acceptance or conditional acceptance, or official communication from the publisher stating the fees. For pre-publication coverage you submit a billing statement, a certification of the publisher's eligibility, and a sworn statement of accountability or provisional contract.</p><p>The screening step matters most: before any money moves, the University evaluates the outlet's peer-review process, indexing status, publisher reputation and ethical compliance. Anything judged predatory is simply not eligible. And if you take an advance and then fail to publish or breach the provisional contract, you may be required to return the funds and face administrative action.</p>`,
+clauses:["table7","pubgrant-terms"], related:["t-category-a","t-grants-vs-incentives","t-predatory"]});
+
+topic({id:"t-predatory", title:"What happens if the journal turns out to be predatory?",
+kw:"predatory journal fake hijacked non-compliant outlet eligibility verification indexing publisher reputation screening not eligible",
+answer:"Predatory or non-compliant journals are not eligible for any publication grant, and the check happens before funds are released.",
+why:`<p>The manual makes outlet screening a precondition of release rather than an afterthought. Verification covers peer-review process, indexing status where applicable, publisher reputation, and compliance with ethical publishing standards.</p><p>If you have already taken an advance against an outlet later found non-compliant, the provisional publication grant contract is the instrument that governs what happens — failure to comply may mean returning the advance and facing administrative action, subject to due process.</p>`,
+clauses:["pubgrant-terms","category-ab"], related:["t-publication-grant","t-category-a"]});
+
+topic({id:"t-category-a", title:"What counts as a Category A publication?",
+kw:"category a b publication scopus web of science wos isi clarivate asean citation index aci ched accredited journal quartile scimago indexed indexing",
+answer:"Category A means the journal is indexed in Scopus, Web of Science, the ASEAN Citation Index, or is CHED-accredited. Everything else is Category B.",
+why:`<p>Quartile classification itself is determined using Scopus (SCImago Journal Rank) and/or Clarivate Analytics.</p><p>The distinction has teeth beyond prestige. International presentation grants are only permitted where there is a clear pathway toward a Category A publication, and where a published paper is being cascaded through presentation, Category A papers get priority — provided the paper has not been presented anywhere before and the conference is discipline-specific. S&amp;T manpower items also carry an explicit annual duty to submit at least one output for Category A publication.</p>`,
+clauses:["category-ab","presentation-conditions","st-manpower"], related:["t-presentation","t-publication-grant","t-refereed"]});
+
+topic({id:"t-refereed", title:"Does a conference presentation count as a publication?",
+kw:"conference presentation count publication refereed proceedings peer review blind monograph professional society recognized",
+answer:"Not by itself. It counts only if the paper is published in refereed conference proceedings of a recognised professional society or organisation.",
+why:`<p>The manual's definition of a refereed publication covers proceedings, journals and monographs subjected to independent peer review, usually blind. Presenting at a conference without the paper appearing in refereed proceedings does not meet that bar.</p><p>This matters for your annual completion count and for the 30% publication threshold that gates further part-time claims.</p>`,
+clauses:["def-key","output-quota"], related:["t-quota","t-parttime","t-category-a"]});
+
+topic({id:"t-parttime", title:"How does research part-time pay work?",
+kw:"part time pay parttime honoraria salary grade compensation credit units paid claim release proof submission acknowledgment receipt single author student",
+answer:"Full pay for single-author work based on your salary grade; pro-rated for co-authored, multi-institutional and faculty–student work. Student-led research is not entitled to it. Nothing is released until you show proof that the manuscript was submitted to a journal.",
+why:`<p>Research load is treated as a part-time load at your part-time rate, over and above your usual academic part-time load, and the credit units are fixed regardless of how long the study took. Internally funded research load sits <em>outside</em> your regular schedule; externally funded load sits <em>inside</em> official time as part of the deloading the funding agency requires.</p><p>Three things block release: research that has not reached submission stage, research intended only for internal reporting without peer review, and research that was terminated or withdrawn. And before you can claim another set of part-time, at least 30% of your completed research must already be published.</p>`,
+clauses:["table5","parttime-conditions","load-timing","output-quota"], related:["t-quota","t-units","t-coauthor-units"]});
+
+topic({id:"t-units", title:"How many credit units is a research worth?",
+kw:"credit units how many 3 6 basic applied developmental equivalent academic part-time load endorsement appointment approval dean coordinator uriec president",
+answer:"Three credit units for basic and applied research, six for developmental research.",
+why:`<p>Those units equal the same number of credit units as an academic part-time load, depending on the nature of the engagement.</p><p>The approval route is fixed: endorsement from your College Research Coordinator, then your College Dean, then the Director requests approval from the URIEC or from the University President for the issuance of a Research Appointment. Skipping a step in that chain is what usually delays a Research Appointment.</p>`,
+clauses:["units","load-timing"], related:["t-parttime","t-coauthor-units","t-timetable"]});
+
+topic({id:"t-coauthor-units", title:"How are credit units split among co-authors?",
+kw:"pro-rated prorated split share divided credit units team co-authors external collaborator distribution principal investigator lessen",
+answer:"Units are pro-rated across RTU researchers only. Three RTU researchers on a 3-unit study get one unit each; two RTU researchers plus one external collaborator get 1.5 units each; one RTU researcher with two external collaborators keeps all three units.",
+why:`<p>The distribution within the team is the team's own decision — the principal investigator may allot more units to some members than others.</p><p>The practical consequence is stated plainly in the manual: more co-authorship lessens the creditable research units per faculty. External collaborators do not dilute your units, because pro-rating applies among RTU employees only. All of this requires a submitted Co-Authorship Agreement.</p>`,
+clauses:["table2","table3"], related:["t-team-size","t-authorship","t-parttime"]});
+
+topic({id:"t-team-size", title:"How many researchers can be on one study?",
+kw:"how many researchers team size composition members maximum limit basic applied developmental internally externally funded collaborators outside university",
+answer:"For internally funded work, up to 6 researchers on basic or applied research and up to 10 on developmental research. Externally funded research has no stated limit.",
+why:`<p>These caps apply to RTU faculty members. There is no limit at all on collaborative research members from outside the university, which is consistent with the manual's strong encouragement of SDG 17 partnerships.</p><p>Remember the trade-off: adding RTU co-authors divides the creditable units among you, while adding external collaborators does not.</p>`,
+clauses:["table3","table2"], related:["t-coauthor-units","t-authorship","t-collab"]});
+
+topic({id:"t-proposal-limit", title:"How many proposals can I have open at once?",
+kw:"how many proposals limit maximum four 4 open pending 50% completed backlog submit another new proposal programs projects two",
+answer:"You need at least 50% of your proposals completed before filing another, and you cannot exceed four open proposals if your completion rate is under 50%.",
+why:`<p>A separate cap applies to externally funded work under RA 11312: up to two research programmes, or four research projects, at the same time. Faculty with exemplary research performance and track record may be allowed more in meritorious cases.</p><p>The parallel rule on the money side is the 30% publication threshold — at least 30% of your completed research must be published before you can claim another set of research part-time.</p>`,
+clauses:["output-quota","limits"], related:["t-quota","t-parttime","t-timetable"]});
+
+topic({id:"t-timetable", title:"How long do I have to finish, and can I get an extension?",
+kw:"timetable deadline how long finish complete semester one year extension 6 month six delay late uriec funding agency externally",
+answer:"One semester up to two semesters, or longer for phased research. If you miss it, you may request a six-month extension, subject to URIEC approval.",
+why:`<p>Research credit units, not elapsed time, are the basis for computing your part-time — so a study that takes longer does not earn more units.</p><p>For externally funded research the University does not set the extension. That is the prerogative of the funding or monitoring agency, though it still needs the University's endorsement.</p>`,
+clauses:["timetable","units"], related:["t-terminate","t-units","t-proposal-limit"]});
+
+topic({id:"t-terminate", title:"Can I stop a project that has already received working funds?",
+kw:"terminate stop cancel withdraw discontinue quit abandon project working fund realignment adjust scope revise timeline reprogram convert outputs",
+answer:"Not voluntarily, except in meritorious circumstances the University recognises. Instead of terminating, you request a realignment.",
+why:`<p>The manual gives you five ways out that stop short of termination: realign the outputs while keeping the original objectives; adjust scope or methodology for feasibility or resource constraints; revise timelines or milestones, including phased completion; reprogram budget items within allowable categories and limits; or convert outputs entirely — for example from product development to pilot testing, policy recommendations, creative prototypes, or technical documentation.</p><p>All of these go through evaluation and approval. Note also that research which is terminated, withdrawn or discontinued before completion and submission is not entitled to research part-time pay.</p>`,
+clauses:["workingfund-terms","parttime-conditions","typology-stage"], related:["t-workingfund","t-timetable","t-parttime"]});
+
+topic({id:"t-colloquium", title:"What is the Research Colloquium and what score do I need?",
+kw:"colloquium call for proposals working fund support evaluation rating 85 percent minimum qualify numeric criteria external experts",
+answer:"It is the formal internal evaluation for proposals seeking University working fund support. A proposal must score at least 85% on the prescribed criteria to qualify for release of the fund.",
+why:`<p>The colloquium is run on demand and may bring in subject-matter experts from external agencies or partner institutions.</p><p>It sits alongside the Desk Review, which is the Director-led evaluation used to assess readiness for implementation, readiness of completed papers for dissemination, and alignment with the research agenda. The Director may add a secondary evaluation by a peer reviewer or subject-matter expert depending on the complexity of the work.</p>`,
+clauses:["colloquium","desk-review"], related:["t-workingfund","t-evaluators","t-desk"]});
+
+topic({id:"t-desk", title:"What is a Desk Review?",
+kw:"desk review director led evaluation readiness initial approval secondary evaluation peer reviewer subject matter expert alignment agenda",
+answer:"The Director-led internal evaluation that clears a proposal to proceed, or clears a completed paper for dissemination and utilisation.",
+why:`<p>It is the initial approval process for researchers who intend to advance their studies toward completion, utilisation, publication and dissemination — so in practice it is the first gate for most work that is not seeking working funds.</p><p>Depending on complexity, scope or nature, the Director may recommend a secondary evaluation by a peer reviewer or subject-matter expert.</p>`,
+clauses:["desk-review","colloquium"], related:["t-colloquium","t-evaluators","t-cert-eval"]});
+
+topic({id:"t-cert-eval", title:"What is the Certificate of Evaluation for?",
+kw:"certificate of evaluation supporting document funding application required rdio rmo requirement",
+answer:"It is a mandatory supporting document for every funding application — no Certificate of Evaluation, no funding request.",
+why:`<p>All research proposals and requests for funding go through the office's evaluation process, and the certificate is the artefact that proves it happened.</p><p>For grants covering international research presentations there is an additional chain: a URIEC resolution, a recommendation from the International Affairs and Linkages Office, and approval by the University President and the University Board.</p>`,
+clauses:["grants-general"], related:["t-presentation","t-workingfund","t-colloquium"]});
+
+topic({id:"t-evaluators", title:"What do research evaluators get paid?",
+kw:"evaluator honoraria paid internal peer external reviewer 500 1000 flat rate h-index nrcp renowned researcher chair co-chair member google scholar",
+answer:"Internal peer evaluators receive a flat ₱500 per completed evaluation for basic or applied research and ₱1,000 for developmental research. External evaluators are paid on graduate-programme rate equivalents keyed to their standing.",
+why:`<p>The internal rate is deliberately flat — not scaled to rank, salary grade or administrative position — and is released only on submission of the completed evaluation report plus certification that the review was done outside declared office hours and teaching schedules. The Director is not entitled to evaluation honoraria at all, since evaluation is inherent to the position.</p><p>External rates follow the DOST–NRCP basis, with "renowned researcher" defined by Google Scholar h-index: 6 and above for the Chair tier, at least 5 for Co-Chair, at least 4 for Member.</p>`,
+clauses:["internal-eval","table4"], related:["t-desk","t-colloquium","t-conferences"]});
+
+topic({id:"t-ethics", title:"When do I need ethics clearance?",
+kw:"ethics rec research ethics committee clearance to proceed certificate of compliance data gathering final defense forum thesis dissertation approval",
+answer:"Twice: clearance to proceed before you gather any data, and a certificate of compliance before the final defence or research forum.",
+why:`<p>This applies to all research of the university — graduate theses and dissertations as well as faculty and researcher studies.</p><p>The manual points you to the separate REC manual for the detailed process. The committee works from the principles of respect, beneficence and justice.</p>`,
+clauses:["ethics"], related:["t-timetable","t-desk","t-ai-disclosure"]});
+
+topic({id:"t-authorship", title:"Who can be listed as an author?",
+kw:"authorship author guest honorary gift substantial direct intellectual contribution acknowledged conceptualization design analysis interpretation",
+answer:"Anyone who made a substantial, direct, intellectual contribution. Guest and honorary authorship are not acceptable.",
+why:`<p>The line the manual draws is between contribution to conceptualisation, design, analysis or interpretation of data — which earns authorship — and supplemental contributions, which earn an acknowledgement instead.</p><p>Order follows contribution: the first author is whoever contributed most, including manuscript writing, and the rest are ordered by their contributions.</p>`,
+clauses:["authorship","first-author"], related:["t-student-author","t-coauthor-units","t-first-author"]});
+
+topic({id:"t-first-author", title:"Who should be first author on a student thesis?",
+kw:"first author student thesis dissertation adviser mentor order sequence lead principal investigator",
+answer:"The student, followed by the adviser or mentor — unless the work is the faculty member's own research project.",
+why:`<p>That conditional at the end is doing real work. If the thesis sits inside a faculty member's existing research project, the default flips and the ordinary contribution rule applies instead.</p><p>For student-led co-authorship the manual is explicit that faculty co-authors shall not be designated first author, and that their combined contribution shall not exceed the students'.</p>`,
+clauses:["first-author","student-coauthor"], related:["t-student-author","t-authorship","t-parttime"]});
+
+topic({id:"t-student-author", title:"How is contribution split between a student and an adviser?",
+kw:"student adviser co-authorship percentage contribution majority share minimal faculty led student led capstone thesis dissertation agreement",
+answer:"In student-led work the students hold the majority share, faculty co-authors take only a minimal percentage, and the faculty total cannot exceed the students' combined contribution.",
+why:`<p>The manual splits student co-authorship into two kinds. Faculty-led means the faculty member is principal investigator and primary author with students in defined supporting roles. Student-led means the students conceptualised, conducted and wrote the work as an academic requirement, and it was later refined into a publishable article.</p><p>For student-led work a formal co-authorship agreement stating each author's percentage is required, not optional. Note also that student-led research is not entitled to research part-time pay, though faculty co-authors are paid pro-rata in faculty–student collaborative research.</p>`,
+clauses:["student-coauthor","first-author","table5"], related:["t-first-author","t-authorship","t-parttime"]});
+
+topic({id:"t-ai-disclosure", title:"Do I have to declare that I used AI?",
+kw:"ai artificial intelligence disclosure declaration chatgpt generative checklist form declare statement references section mandatory transparency",
+answer:"Yes. Complete the AI Checklist Form from the Research Publication Center, and add a declaration section immediately before your References — including when you did not use AI at all.",
+why:`<p>The section must be titled "Declaration of AI Generative and Assistive Tools Used in the Study" and follow one of three prescribed wordings depending on whether you used one tool, several tools, or none.</p><p>The underlying principle is that responsibility never transfers: whatever the tool produced, the author reviewed it, edited it, and takes full responsibility for the content.</p>`,
+clauses:["ai-disclosure","ai-principles"], related:["t-ai-allowed","t-ai-banned","t-ethics"]});
+
+topic({id:"t-ai-allowed", title:"What am I allowed to use AI for?",
+kw:"ai allowed permitted permissible use grammar spelling outline brainstorm dataset analysis pattern recognition hypothesis graphs formatting transcription translation",
+answer:"Assistive work only — language checking, outlining and brainstorming, preliminary information gathering, large-dataset analysis, hypothesis generation and testing, data extraction, synthesis, generating graphs, formatting to in-house requirements, and speech-to-text.",
+why:`<p>The framing throughout is "assistive mechanism". AI may help you handle material; it may not produce the scholarly substance.</p><p>Colleges and institutes may issue additional permissible uses for discipline-specific research areas, so a practice allowed in a machine-learning paper is not automatically allowed elsewhere.</p>`,
+clauses:["ai-permitted","ai-principles"], related:["t-ai-banned","t-ai-disclosure","t-ethics"]});
+
+topic({id:"t-ai-banned", title:"What is AI prohibited from doing?",
+kw:"ai prohibited banned not allowed forbidden references bibliography citations fabricate write conclusions original findings confidential sensitive translate",
+answer:"Writing the substantive parts of your work, generating reference lists, using AI-produced quotations unverified, translating scientific text without independent verification, and any processing of confidential or restricted information.",
+why:`<p>The reference-list prohibition is the one with the sharpest edge — the manual notes plainly that AI systems may produce fictitious or inaccurate authors, titles and publication details.</p><p>"Substantive parts" is defined: presentation of original research content, formulation of conclusions, justification of theoretical or experimental results, and reporting of new quantitative and qualitative findings. The stated reason is that AI-generated text lacks the specificity required to reflect the author's own work.</p><p>Separately, you must not upload unpublished scientific or creative works, or any confidential, sensitive, proprietary or personally identifiable information, into an AI platform at all.</p>`,
+clauses:["ai-prohibited","ai-principles"], related:["t-ai-allowed","t-ai-disclosure"]});
+
+topic({id:"t-creative", title:"Do creative works count, and are they funded?",
+kw:"creative works artwork design portfolio exhibition performance literature music dance drama architecture games apps counted funded support classification",
+answer:"Yes on both counts. Creative works count as completed research output, and they may be funded through the same structure as research — working fund, publication support, and presentation support for exhibitions or performances.",
+why:`<p>RTU offers no degree programmes specialising in creative disciplines, so the manual instead lets each college, department or programme identify creative outputs aligned with its own discipline, provided they show originality, creative merit, and relevance to instruction, research, extension, innovation or community engagement. The lists at pp. 48–49 are illustrative, not exhaustive.</p><p>Ownership is the part worth reading carefully: creative works made in the course of official duties or with substantial use of University resources are <em>shared</em> between RTU and the creator. Work made independently with minimal University resources stays yours, with RTU keeping non-exclusive rights for academic, institutional and promotional use.</p>`,
+clauses:["cw-scope","cw-funding","cw-ip","cw-authorship"], related:["t-creative-ip","t-quota","t-workingfund"]});
+
+topic({id:"t-creative-ip", title:"Who owns a creative work I made?",
+kw:"own ownership creative work intellectual property ip shared rights creator university resources official duties non-exclusive promotional",
+answer:"Shared between RTU and you if it was made in the course of official duties or with substantial use of University resources. Yours if made independently with minimal University resources, with RTU keeping non-exclusive rights.",
+why:`<p>The trigger is "substantial use of University resources", which the manual does not further define — if your work sits near that line it is worth settling in writing before the output exists rather than after.</p><p>For collaborative creative works with external partners, a written agreement specifying authorship, credit, ownership and usage rights is required.</p>`,
+clauses:["cw-ip","cw-authorship"], related:["t-creative","t-ip-before-presenting","t-authorship"]});
+
+topic({id:"t-ip-before-presenting", title:"Do I need to file IP before presenting my work?",
+kw:"ip intellectual property patent file before presenting disclosure protectable patentable component disqualify international presentation",
+answer:"Yes, if the work has patentable or protectable components. Presenting without filing first disqualifies the research from international presentation.",
+why:`<p>The rule exists to stop public disclosure from destroying the University's ability to protect the invention. Filing has to be with the appropriate intellectual property office and has to happen before the presentation, not alongside it.</p><p>Research outputs with commercialisation potential are also meant to be referred formally to the Innovation, Technology Transfer, and Business Development Office rather than handled ad hoc.</p>`,
+clauses:["presentation-conditions","ddrc","ierc"], related:["t-presentation","t-creative-ip","t-centers"]});
+
+topic({id:"t-grants-vs-incentives", title:"What is the difference between a grant and an incentive?",
+kw:"grant incentive difference praise committee monetary reward performance based citation award service excellence distinct",
+answer:"Grants cover the cost of doing the work. Incentives are performance-based rewards paid after you achieve something, and they are governed separately by the PRAISE Committee.",
+why:`<p>So a publication grant pays your article processing charge; a publication incentive rewards you for having published. They are different instruments with different approval routes, and the manual is explicit that citation, publication and any research-performance incentives are set by the Program on Awards and Incentives for Service Excellence Committee, not by the research grant rules.</p><p>All grants remain subject to budget availability, existing accounting standards, and COA rules.</p>`,
+clauses:["grants-general","pubgrant-terms"], related:["t-publication-grant","t-workingfund","t-presentation"]});
+
+topic({id:"t-selffunded", title:"If I fund my own research, does it stay self-funded?",
+kw:"self funded own money personal expense reclassified university funded grant subsidy assistance any stage",
+answer:"Only until you accept any University support. The moment you receive a grant, subsidy or research assistance at any stage, it is reclassified as University-Funded Research.",
+why:`<p>"At any stage" is doing the work here — accepting a publication grant late in the process reclassifies work you paid for yourself from the start.</p><p>That reclassification carries the obligations attached to University-funded work, including the reporting, evaluation and utilisation requirements.</p>`,
+clauses:["self-funded","typology-type"], related:["t-workingfund","t-publication-grant","t-typology"]});
+
+topic({id:"t-typology", title:"What are the research types and classifications?",
+kw:"typology classification basic applied developmental quantitative qualitative mixed methods authorship funding source output stage academic requirement thesis dissertation",
+answer:"By type: basic, applied, developmental. Plus classifications by methodology, authorship, funding source, output, stage of implementation, and form of academic requirement.",
+why:`<p>The type classification is the one with money attached — it determines both your credit units (3 or 6) and your working fund ceiling.</p><p>The stage classification is what the Research Management System tracks: proposed, ongoing, completed, disseminated, utilised, terminated. Note that "completed" means data collection, analysis and documentation are finished — it does not mean published, which is a separate threshold.</p>`,
+clauses:["typology-type","typology-stage","def-units"], related:["t-units","t-workingfund","t-selffunded"]});
+
+topic({id:"t-programme", title:"What is the difference between a programme, a project and a study?",
+kw:"program project study difference definition interrelated phases funding cycles time bound single investigation levels",
+answer:"A study is one investigation. A project is two or more related studies. A programme is a long-term body of interrelated projects on a common thematic focus.",
+why:`<p>The distinction governs how many you may hold at once: under RA 11312 for externally funded research, up to two programmes or four projects concurrently, with more allowed in meritorious cases for faculty with exemplary track records.</p>`,
+clauses:["def-units","limits"], related:["t-proposal-limit","t-typology","t-centers"]});
+
+topic({id:"t-centers", title:"How do research centers work?",
+kw:"research center centre establish ddrc ierc data driven innovation enterprise chief vpries rmo ittbdo outputs recognized legal",
+answer:"Two kinds. Data-Driven Research Centers do disciplinary and thematic research and are monitored by the RMO. Innovation and Enterprise Research Centers do applied and translational work and are monitored by the ITTBDO. All sit under the VPRIES.",
+why:`<p>DDRC outputs run to papers, monographs, policy briefs, datasets and analytical models, conference outputs, creative research outputs coordinated with the Creative Works Unit, and capability-building materials. Anything with commercialisation potential gets referred to the ITTBDO.</p><p>IERC outputs run to patentable inventions, utility models, industrial designs, prototypes, licensable technologies, startup-ready technologies developed with the Technology Business Incubator, and commercialisation studies.</p><p>Each center is headed by a Center Chief who must produce a multi-year Center Plan and an Annual Work and Financial Plan, and report periodically to the VPRIES through the supervising office.</p>`,
+clauses:["centers","ddrc","ierc","center-chief"], related:["t-ip-before-presenting","t-rms","t-org"]});
+
+topic({id:"t-org", title:"Who approves what — the research governance chain",
+kw:"who approves governance structure organization uriec council vpries rmo director deputy division unit coordinator dean chain route hierarchy role duties responsibilities appointment endorsement endorse approve board signs advisory policy-making",
+answer:"College Research Coordinator, then Dean, then the RMO Director, then URIEC, then the University President for the Research Appointment.",
+why:`<p>Above that sits the URIEC as policy-making body and clearinghouse, and the VPRIES with immediate supervision over all research, innovation, extension and gender studies units.</p><p>The RMO itself has two divisions — Research and Publication — each with two units. Your first contact is normally your College or Institute Research Coordinator, who checks proposals for consistency and completeness before they reach the RMO at all.</p>`,
+clauses:["uriec","vpries","rmo","rmo-structure","coordinators"], related:["t-units","t-centers","t-rms"]});
+
+topic({id:"t-rms", title:"What is the Research Management System?",
+kw:"rms research management system digital platform submission workflow monitoring reporting repository miso copc accreditation version control",
+answer:"The University's digital platform and official repository for proposals, ongoing projects, outputs, utilisation and performance indicators — administered by the research office with MISO.",
+why:`<p>It handles four things: submission and documentation with version control; a role-based multi-level review and approval workflow with automated routing and recorded decisions; real-time monitoring of timelines, milestones and compliance; and automated reporting for CHED submissions, COPC evaluation, accreditation and management review.</p><p>For faculty, the practical obligation is that proposals, progress reports, final outputs, publications, presentations, utilisation and citations all get documented through the RMS rather than by email or paper.</p>`,
+clauses:["rms","rms-roles"], related:["t-org","t-utilization","t-centers"]});
+
+topic({id:"t-utilization", title:"What counts as research utilization?",
+kw:"utilization utilisation adoption uptake translation policy brief prototype conceptual instrumental strategic operational commercial scholarly stakeholder user adopter",
+answer:"Eleven recognised types, from conceptual influence on understanding through to commercial licensing — plus the translation step that gets research into a usable form first.",
+why:`<p>Translation is packaging: policy briefs, prototype designs, instructional materials, training modules, intervention frameworks. Utilisation is what happens when those packaged outputs are actually delivered to and applied by the intended users. The manual is careful that translation alone is not utilisation.</p><p>For documentation, use the manual's stakeholder vocabulary — utilizing agency, beneficiary organization, partner agency, adopting institution, implementing partner — since these are the terms the reporting expects.</p>`,
+clauses:["table9","translation","table10","rup"], related:["t-rms","t-sixp","t-collab"]});
+
+topic({id:"t-sixp", title:"What are the 6P's?",
+kw:"6 6p 6ps ps six sixp dost publication patent product people services places partnership policies expected outputs widen scope",
+answer:"Publication, Patent, Product, People services, Places and Partnership, and Policies — the DOST framework for what research engagement should produce.",
+why:`<p>The manual adopts these to widen what counts as a research benefit beyond the journal article. People services covers training research interns or continuing a student thesis; Places and Partnership covers facilities, external collaborations and MOA/MOU networks; Policies covers research-based policy adopted institutionally, by LGUs or barangays, or through executive and administrative orders.</p>`,
+clauses:["sixp","table9"], related:["t-utilization","t-collab","t-quota"]});
+
+topic({id:"t-collab", title:"Can I collaborate with people outside RTU?",
+kw:"collaborate collaboration external partner institution foreign local moa mou cost sharing multi-institutional sdg 17 partnership linkage",
+answer:"Strongly encouraged, and there is no cap on the number of external collaborators. Multi-institutional work is governed by a MOA or MOU covering roles, cost-sharing, IP rights, data ownership and use of outputs.",
+why:`<p>The manual invokes SDG 17 directly and says the University encourages collaboration regardless of whether the partner is local or foreign, and regardless of whether you are principal investigator or research member — including collaboration with students at laboratory high school, senior high school, undergraduate and graduate level.</p><p>On the money side: publication grant coverage for multi-institutional research is contingent on a duly executed MOA, and part-time pay applies only to the RTU employees on the team, pro-rated by declared contribution and salary grade.</p>`,
+clauses:["table3","table5","table7","goals"], related:["t-team-size","t-coauthor-units","t-publication-grant"]});
+
+topic({id:"t-parttimer", title:"Can part-time faculty do research?",
+kw:"part timer part-time faculty visiting professor adjunct expert scientist honoraria active teaching load official teaching load collaboration",
+answer:"Yes, in partnership with regular RTU faculty, and they must have an active teaching load to receive research part-time honoraria.",
+why:`<p>Part-time faculty must reflect their RTU researches in their Official Teaching Load. The same numeric limits apply based on their part-time plantilla rank, and a co-authorship agreement is required.</p><p>Visiting professors, adjunct professors, visiting experts and scientists are likewise encouraged to contribute in partnership with regular faculty.</p>`,
+clauses:["parttimers","table5"], related:["t-parttime","t-team-size","t-quota"]});
+
+topic({id:"t-retirement", title:"What happens to my research grant if I retire?",
+kw:"retire retirement separation resign leave grant published before after legally connected avail entitled",
+answer:"Research published on or before your retirement or separation date can still avail of research grants. Research published after that date cannot.",
+why:`<p>The stated reason is simply that the faculty researcher is no longer legally connected to the university. The operative date is the publication date, not the completion or submission date — so timing a publication relative to a known separation date has direct financial consequences.</p>`,
+clauses:["retirement"], related:["t-publication-grant","t-parttime","t-timetable"]});
+
+topic({id:"t-conferences", title:"What kinds of research conference can RTU run?",
+kw:"conference in-house hosted partner co-hosted joint external organized secretariat mou branding keynote reactor colloquium",
+answer:"Four: in-house, University-hosted with partners, co-hosted or joint, and participation in externally organised conferences.",
+why:`<p>In-house conferences are run solely by the University and can double as research colloquia, paper development workshops, or readiness assessments for external dissemination.</p><p>Anything involving partners needs a written agreement. For University-hosted events a MOU must define roles, responsibilities, IP provisions, financial arrangements, branding and recognition, and academic partnerships stay non-commercial unless approved otherwise. For co-hosted events, representation in scientific committees, editorial boards and programme committees must be equitable and competency-based.</p>`,
+clauses:["conferences","colloquium"], related:["t-presentation","t-colloquium","t-collab"]});
+
+topic({id:"t-agenda", title:"What research agenda should my study align to?",
+kw:"agenda align thrust priority area seven engineering digital business education science society sports design sdg ached achieve pdp niasd hnrda",
+answer:"One of seven agenda areas for 2026–2030, each with its own list of thrusts.",
+why:`<p>The seven are: sustainable, smart and resilient engineering; digital intelligence, cybersecurity and smart systems; innovative, ethical and sustainable business; transformative education and inclusive pedagogy; science, society and sustainability; sports, wellness and human performance; and sustainable, human-centered and design-based research.</p><p>Alignment is checked at evaluation — both the Desk Review and the Research Colloquium test whether a proposal fits the University's research agenda, priorities and strategic directions. Above the institutional agenda sit the SDGs, the Philippine Development Plan, the DOST Harmonized National R&amp;D Agenda, NIASD 2032 and the CHED ACHIEVE Agenda.</p>`,
+clauses:["agenda-seven","agenda-purpose","agenda-frameworks","agenda-science"], related:["t-desk","t-colloquium","t-roadmap"]});
+
+topic({id:"t-roadmap", title:"What are the roadmap targets to 2030?",
+kw:"roadmap 2026 2027 2028 2029 2030 targets publications 20 percent increase presentations externally funded ip registration scopus indexing journals laboratories",
+answer:"Every year: +20% publications with emphasis on indexed outputs, +20% presentation engagements, +5% externally funded projects, +5% faculty participation. IP registration targets climb from 10% in 2027 to 25% in 2030.",
+why:`<p>The structural milestones are staged rather than repeated: new research centers and the Creative Works Unit in 2026, external launch of the institutional journals in 2027, laboratory specialisation in 2028, application for Scopus or other international indexing in 2029, and international benchmarking with advanced commercialisation-supporting laboratories by 2030.</p>`,
+clauses:["roadmap","agenda-seven"], related:["t-agenda","t-category-a","t-centers"]});
+
+topic({id:"t-st-items", title:"What are the S&T research positions and their output duties?",
+kw:"science research specialist university research associate project assistant science research assistant salary grade 16 12 10 9 magna carta 8439 11312 dost ao 009 forty hour",
+answer:"Science Research Specialist II (SG 16, four outputs a year), University Research Associate I (SG 12, three outputs), Project Assistant II (SG 10) and Science Research Assistant (SG 9) in support roles.",
+why:`<p>The two output-bearing items both carry an explicit duty to submit at least one output for a Scopus conference presentation and at least one for Category A journal publication each year, on a 40-hour work schedule, collaborating with regular RTU faculty.</p><p>The classification follows RA 8439 as amended by RA 11312, anchored to DOST AO No. 009 s. 2020 on certification of eligibility of non-DOST S&amp;T personnel.</p>`,
+clauses:["st-manpower","project-leader"], related:["t-project-leader","t-category-a","t-org"]});
+
+topic({id:"t-project-leader", title:"What does an S&T project leader get and owe?",
+kw:"project leader s&t board resolution 1145 petty cash 20000 deloading three units nine teaching load two papers publish",
+answer:"Two research papers a year, one submitted and one published; in return, ₱20,000 petty cash for the project and deloading of three units per semester.",
+why:`<p>The deloading means carrying a 9-unit teaching load instead of the full complement, to allow time for project planning, implementation and evaluation.</p><p>The project leader is also responsible for the research training and development of faculty researchers under the project, and for preparing proposals for internal or external funding to sustain it. These duties come from Board Resolution No. 1145, s. 2022.</p>`,
+clauses:["project-leader","st-manpower"], related:["t-st-items","t-centers","t-quota"]});
+
+topic({id:"t-approval", title:"What board resolution approved this manual?",
+kw:"board resolution approved approval adopted 1647 2025 december 18 effective effectivity when authority basis colophon copyright reproduce reproduction permission quote",
+answer:"Board Resolution No. 1647, Series of 2025, dated 18 December 2025.",
+why:`<p>That resolution is the authority the manual rests on. The edition itself is dated March 2026, so the Board approved the instrument in December 2025 and the published edition followed.</p><p>On reproduction: the manual reserves all rights and requires prior written permission to reproduce, store or transmit any part of it — with an exception for brief quotations for educational or research purposes with proper acknowledgment. That exception is what this desk operates under.</p>`,
+clauses:["copyright"], related:["t-org","t-project-leader","t-agenda"]});
+
+/* ============================================================
+   BROWSE INDEX
+   ============================================================ */
+var TOC = [
+ {n:"II",  t:"Mandate and identity", items:[["mandate","Mandate and functions"],["vision","Mission and vision"],["goals","Goals bearing on research"]]},
+ {n:"III", t:"RCW Agenda 2026–2030", items:[["agenda-purpose","Scope and purpose"],["agenda-frameworks","Frameworks anchored on"],["agenda-seven","The seven agenda areas"],["agenda-science","Agenda 5 and its thrusts"],["roadmap","Roadmap targets"]]},
+ {n:"IV",  t:"Organisation and management", items:[["uriec","URIEC"],["vpries","VPRIES"],["rmo","Research Management Office"],["rmo-structure","Divisions and units"],["creative-unit","Creative Works Unit"],["coordinators","College coordinators"],["st-manpower","S&T manpower items"],["project-leader","S&T project leaders"],["centers","Research Centers"],["ddrc","DDRC outputs"],["ierc","IERC outputs"],["center-chief","Center Chief duties"]]},
+ {n:"V",   t:"Implementing guidelines", items:[
+   ["def-key","Key definitions"],["def-units","Programme, project, study"],["typology-type","Types of research"],["self-funded","Self-funded research"],["typology-stage","Stages of implementation"],["category-ab","Category A and B"],
+   ["table1","Table 1 — rank quotas"],["units","Credit units"],["sixp","The 6P's"],["load-timing","Load against official time"],["retirement","Retirement and grants"],["table2","Table 2 — pro-rating"],["limits","Programme and project limits"],["parttimers","Part-time faculty"],["table3","Table 3 — team size"],
+   ["desk-review","Desk Review"],["colloquium","Research Colloquium"],["internal-eval","Internal evaluators"],["table4","Table 4 — external evaluators"],
+   ["conferences","Research conferences"],["ethics","Research Ethics Committee"],["timetable","Timetable and extensions"],["output-quota","Completion and publication thresholds"],
+   ["table5","Table 5 — part-time pay"],["parttime-conditions","Part-time release conditions"],["table6","Table 6 — working fund"],["workingfund-terms","Working fund contracts"],["table7","Table 7 — publication grant"],["pubgrant-terms","Publication grant terms"],["table8","Table 8 — presentation grant"],["presentation-conditions","Presentation conditions"],["grants-general","General notes on grants"],
+   ["authorship","Authorship"],["student-coauthor","Student co-authorship"],["first-author","First authorship"],
+   ["rup","Research Utilization Program"],["translation","Translation and utilization"],["table9","Table 9 — types of utilization"],["table10","Table 10 — stakeholder terms"],
+   ["rms","Research Management System"],["rms-roles","RMS roles"],
+   ["ai-principles","AI — principles"],["ai-disclosure","AI — disclosure"],["ai-permitted","AI — permitted uses"],["ai-prohibited","AI — prohibited uses"],
+   ["cw-scope","Creative works — scope"],["cw-authorship","Creative works — credit"],["cw-ip","Creative works — ownership"],["cw-funding","Creative works — funding"],
+   ["copyright","Board approval and colophon"]]}
+];
+</script>
+<script>
+/* ============================================================
+   RETRIEVAL
+   ============================================================ */
+var STOP = {"a":1,"an":1,"and":1,"are":1,"as":1,"at":1,"be":1,"but":1,"by":1,"can":1,"could":1,"do":1,"does":1,"for":1,
+"from":1,"get":1,"got":1,"has":1,"have":1,"how":1,"i":1,"if":1,"in":1,"is":1,"it":1,"its":1,"may":1,"me":1,"my":1,
+"of":1,"on":1,"or":1,"our":1,"should":1,"so":1,"that":1,"the":1,"their":1,"there":1,"they":1,"this":1,"to":1,"was":1,
+"we":1,"what":1,"when":1,"where":1,"which":1,"who":1,"will":1,"with":1,"would":1,"you":1,"your":1,"am":1,"about":1,
+"need":1,"want":1,"much":1,"many":1,"any":1,"tell":1,"please":1,"question":1,"know":1,"rtu":1,"university":1,"manual":1};
+
+/* light synonym expansion — query side only */
+var SYN = {
+  "money":["fund","grant","amount","pay"], "cost":["fund","grant","amount"], "budget":["fund","working"],
+  "paper":["research","publication","article"], "article":["publication","paper"], "papers":["research","publication"],
+  "publish":["publication","published"], "published":["publication"], "journal":["publication","journals"],
+  "apc":["publication","fee","charge"],
+  "abroad":["international","beyond","asean"], "overseas":["international","beyond","asean"],
+  "chatgpt":["ai","generative","artificial"], "llm":["ai","generative"], "gpt":["ai","generative"],
+  "coauthor":["co","authorship","author"], "co-author":["co","authorship","author"],
+  "students":["student"], "advisor":["adviser","mentor"], "thesis":["thesis","student","dissertation"],
+  "deadline":["timetable","extension","complete"], "extend":["extension"], "late":["extension","timetable"],
+  "quit":["terminate","withdraw"], "cancel":["terminate","withdraw"], "stop":["terminate","withdraw"],
+  "honorarium":["honoraria","pay"], "honorariums":["honoraria"],
+  "ethic":["ethics"], "ethical":["ethics"], "irb":["ethics","rec"],
+  "promotion":["reclassification","rank"], "promote":["reclassification","rank"],
+  "peso":["php","amount"], "php":["php","amount"], "pesos":["php","amount"],
+  "load":["units","parttime","load"], "deload":["deloading","units"],
+  "scopus":["scopus","category","indexed"], "indexed":["indexing","category"],
+  "team":["members","researchers","composition"], "group":["members","researchers"],
+  "owns":["ownership","ip"], "copyright":["ip","ownership","copyrights"],
+  "invention":["patent","ip"], "patents":["patent","ip"]
+};
+
+function stem(w){
+  if(w.length>4){
+    if(/ies$/.test(w)) return w.slice(0,-3)+"y";
+    if(/(ses|xes|zes|ches|shes)$/.test(w)) return w.slice(0,-2);
+    if(/ing$/.test(w) && w.length>5) return w.slice(0,-3);
+    if(/ed$/.test(w) && w.length>5) return w.slice(0,-2);
+    if(/s$/.test(w) && !/ss$/.test(w)) return w.slice(0,-1);
+  }
+  return w;
+}
+function tok(s){
+  return String(s||"").toLowerCase().replace(/[^a-z0-9%₱\s-]/g," ").split(/[\s-]+/)
+    .filter(function(w){ return w && !STOP[w] && (w.length>1 || /[0-9]/.test(w)); });
+}
+function qtokens(s){
+  var raw = tok(s), out = [];
+  raw.forEach(function(w){
+    out.push(stem(w));
+    if(SYN[w]) SYN[w].forEach(function(x){ out.push(stem(x)); });
+  });
+  return out;
+}
+function bag(s){
+  var b = {};
+  tok(s).forEach(function(w){ var k = stem(w); b[k] = (b[k]||0)+1; });
+  return b;
+}
+function strip(html){ return String(html||"").replace(/<[^>]+>/g," "); }
+
+/* build indices once */
+T.forEach(function(t){
+  t._kw    = bag(t.kw);
+  t._title = bag(t.title);
+  t._ans   = bag(t.answer + " " + strip(t.why));
+});
+var CLIST = Object.keys(C).map(function(k){ return C[k]; });
+CLIST.forEach(function(c){
+  c._title = bag(c.title + " " + c.cite);
+  c._body  = bag(strip(c.body));
+});
+
+function scoreTopic(t, qs){
+  var s = 0, hit = 0;
+  qs.forEach(function(w){
+    var got = 0;
+    if(t._kw[w])    { s += 3.0; got = 1; }
+    if(t._title[w]) { s += 2.0; got = 1; }
+    if(t._ans[w])   { s += 0.8; got = 1; }
+    hit += got;
+  });
+  var cover = qs.length ? hit/qs.length : 0;
+  return s * (0.55 + 0.45*cover);
+}
+function scoreClause(c, qs){
+  var s = 0;
+  qs.forEach(function(w){
+    if(c._title[w]) s += 2.4;
+    if(c._body[w])  s += Math.min(c._body[w], 3) * 0.55;
+  });
+  return s;
+}
+function rankTopics(qs){
+  return T.map(function(t){ return {t:t, s:scoreTopic(t,qs)}; })
+          .sort(function(a,b){ return b.s-a.s; });
+}
+function rankClauses(qs){
+  return CLIST.map(function(c){ return {c:c, s:scoreClause(c,qs)}; })
+              .sort(function(a,b){ return b.s-a.s; });
+}
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+var elAnswer = document.getElementById("answer");
+var elFirst  = document.getElementById("firstrun");
+var elQ      = document.getElementById("q");
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function clauseHTML(id){
+  var c = C[id];
+  if(!c) return "";
+  var h = '<article class="clause">' +
+      '<div class="clause-top"><span class="cite">' + esc(c.cite) + ' &nbsp;·&nbsp; p. ' + c.pg + '</span>' +
+      '<span class="clause-title">' + esc(c.title) + '</span></div>' +
+      '<div class="clause-body">' + c.body + '</div></article>';
+  if(c.flag) h += '<div class="flag"><b>Reading note</b>' + c.flag + '</div>';
+  return h;
+}
+function relatedHTML(ids){
+  if(!ids || !ids.length) return "";
+  var buttons = ids.map(function(id){
+    var t = T.filter(function(x){ return x.id===id; })[0];
+    if(!t) return "";
+    return '<button class="rel" data-topic="' + id + '"><span class="arw">→</span>' + esc(t.title) + '</button>';
+  }).join("");
+  if(!buttons) return "";
+  return '<div class="divider"><span>Related questions</span><i></i></div><div class="related">' + buttons + '</div>';
+}
+
+function showTopic(t){
+  var clauses = t.clauses.map(clauseHTML).join("");
+  elAnswer.innerHTML =
+    '<div class="a-head"><div class="a-tag">Answer</div>' +
+    '<h2 class="a-short">' + esc(t.answer) + '</h2></div>' +
+    '<div class="a-why">' + t.why + '</div>' +
+    '<div class="divider"><span>Exact wording from the manual</span><i></i></div>' +
+    clauses +
+    relatedHTML(t.related);
+  reveal();
+}
+
+function showClause(id){
+  var c = C[id];
+  elAnswer.innerHTML =
+    '<div class="a-head"><div class="a-tag">From the manual</div>' +
+    '<h2 class="a-short">' + esc(c.title) + '</h2></div>' +
+    '<div class="a-why"><p>Section ' + esc(c.cite) + ', printed page ' + c.pg + '.</p></div>' +
+    '<div class="divider"><span>Exact wording</span><i></i></div>' +
+    clauseHTML(id) +
+    relatedHTML(topicsCiting(id));
+  reveal();
+}
+function topicsCiting(id){
+  return T.filter(function(t){ return t.clauses.indexOf(id) >= 0; })
+          .slice(0,4).map(function(t){ return t.id; });
+}
+
+function draftLetter(question, nearest){
+  var refs = nearest.map(function(c){ return c.cite + " (p. " + c.pg + ")"; }).join(" and ");
+  return "To the Director, Research Management Office\n\n" +
+  "Subject: Request for guidance — " + question.replace(/\s+/g," ").trim() + "\n\n" +
+  "I am writing to request guidance on a matter that the RCW Manual (March 2026) does not appear to address directly.\n\n" +
+  "The question is: " + question.replace(/\s+/g," ").trim() + "\n\n" +
+  (refs ? ("The nearest provisions I can identify are " + refs + ", which govern adjacent situations but do not settle this one.\n\n") : "") +
+  "I would be grateful for a ruling, or for confirmation that the matter is left to the discretion of the office, so that it can be applied consistently. If it would be useful, I am willing to draft proposed wording for inclusion in the next revision of the Manual.\n\n" +
+  "Thank you very much.\n\nRespectfully yours,";
+}
+
+function showMiss(question, ranked){
+  var nearest = ranked.filter(function(r){ return r.s >= 2.0; }).slice(0,3).map(function(r){ return r.c; });
+  var head, body;
+
+  if(nearest.length){
+    head = "The manual does not settle this directly — but these provisions come closest.";
+    body = "<p>Nothing in the RCW Manual answers this question on its own terms. What follows are the provisions that govern the nearest situations. Read them first: often the answer is implied by how an adjacent case is treated, and where it is not, that gap is worth raising formally.</p>";
+  } else {
+    head = "Nothing in this manual addresses that.";
+    body = "<p>No provision in the RCW Manual is close enough to your question to be worth quoting. Two possibilities: the matter sits with another instrument — the REC Manual for ethics procedure, the RTU Intellectual Property Policy for IP, the PRAISE Committee for incentives and awards, or CSC and COA rules for employment and disbursement — or it is a genuine gap in the manual.</p><p>If you think it is a gap, the draft below is a starting point for raising it.</p>";
+  }
+
+  elAnswer.innerHTML =
+    '<div class="a-head"><div class="a-tag miss">No direct provision</div>' +
+    '<h2 class="a-short">' + esc(head) + '</h2></div>' +
+    '<div class="a-why">' + body + '</div>' +
+    (nearest.length ? '<div class="divider"><span>Nearest provisions</span><i></i></div>' +
+        nearest.map(function(c){ return clauseHTML(c.id); }).join("") : "") +
+    '<div class="divider"><span>Suggested wording to raise it</span><i></i></div>' +
+    '<div class="suggest"><h4>Draft query to the Research Management Office</h4>' +
+    '<div class="draft" id="draft">' + esc(draftLetter(question, nearest)) + '</div>' +
+    '<button class="copy" id="copybtn">Copy this draft</button></div>' +
+    relatedHTML(ranked.length ? topicsCiting(ranked[0].c.id).slice(0,3) : []);
+  reveal();
+}
+
+function reveal(){
+  elAnswer.classList.remove("hidden");
+  if(elFirst) elFirst.style.display = "none";
+  if(elAnswer.scrollIntoView) elAnswer.scrollIntoView({block:"nearest", behavior:"smooth"});
+}
+
+/* ============================================================
+   ASK
+   ============================================================ */
+function ask(text){
+  var question = String(text||"").trim();
+  if(!question){ elQ.focus(); return; }
+  elQ.value = question;
+
+  var qs = qtokens(question);
+  if(!qs.length){
+    showMiss(question, []);
+    return;
+  }
+
+  var tr = rankTopics(qs);
+  var cr = rankClauses(qs);
+
+  if(tr.length && tr[0].s >= 4.2){
+    showTopic(tr[0].t);
+  } else if(cr.length && cr[0].s >= 5.5){
+    /* no matching question, but a clause clearly matches — show it plainly */
+    showClause(cr[0].c.id);
+  } else {
+    showMiss(question, cr);
+  }
+}
+
+/* ============================================================
+   WIRING
+   ============================================================ */
+document.getElementById("ask").addEventListener("click", function(){ ask(elQ.value); });
+elQ.addEventListener("keydown", function(e){ if(e.key === "Enter") ask(elQ.value); });
+
+document.addEventListener("click", function(e){
+  var rel = e.target.closest ? e.target.closest("[data-topic]") : null;
+  if(rel){
+    var t = T.filter(function(x){ return x.id === rel.getAttribute("data-topic"); })[0];
+    if(t){ elQ.value = t.title; showTopic(t); }
+    return;
+  }
+  if(e.target && e.target.id === "copybtn"){
+    var d = document.getElementById("draft");
+    var btn = e.target;
+    if(d && navigator.clipboard){
+      navigator.clipboard.writeText(d.innerText).then(function(){
+        btn.textContent = "Copied";
+        setTimeout(function(){ btn.textContent = "Copy this draft"; }, 1800);
+      }, function(){
+        btn.textContent = "Select the text and copy manually";
+      });
+    } else if(d){
+      btn.textContent = "Select the text and copy manually";
+    }
+  }
+});
+
+/* suggestion chips */
+var CHIPS = [
+  ["Working fund ceiling",        "How much working fund can I get for developmental research?"],
+  ["Yearly research quota",       "How many completed researches must an Associate Professor produce per year?"],
+  ["Presentation grant",          "How much is the presentation grant for a conference beyond ASEAN?"],
+  ["Article processing charge",   "Will the University pay my article processing charge?"],
+  ["Student first authorship",    "Who should be first author on a student thesis?"],
+  ["Declaring AI use",            "Do I have to declare that I used AI in my paper?"],
+  ["Ethics clearance",            "When do I need ethics clearance from the REC?"],
+  ["Creative works funding",      "Are creative works funded the same way as research?"]
+];
+(function(){
+  var wrap = document.getElementById("chips");
+  CHIPS.forEach(function(pair){
+    var b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = pair[0];
+    b.addEventListener("click", function(){ ask(pair[1]); });
+    wrap.appendChild(b);
+  });
+})();
+
+/* browse index */
+(function(){
+  var nav = document.getElementById("toc");
+  TOC.forEach(function(sec, i){
+    var d = document.createElement("div");
+    d.className = "toc-sec";
+    var head = document.createElement("button");
+    head.innerHTML = '<span class="rn">' + sec.n + '</span><span>' + sec.t + '</span>';
+    head.setAttribute("aria-expanded", "false");
+    var list = document.createElement("div");
+    list.className = "toc-list";
+    sec.items.forEach(function(it){
+      if(!C[it[0]]) return;
+      var b = document.createElement("button");
+      b.textContent = it[1];
+      b.addEventListener("click", function(){ elQ.value = C[it[0]].title; showClause(it[0]); });
+      list.appendChild(b);
+    });
+    head.addEventListener("click", function(){
+      var open = d.classList.toggle("open");
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    d.appendChild(head); d.appendChild(list); nav.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>
